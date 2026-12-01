@@ -3,7 +3,7 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 
 const inputClass =
-  'bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus-visible:ring-emerald-500/40';
+  'bg-white border-black/15 text-[#0A0B0A] placeholder:text-neutral-400 focus-visible:ring-[#22E55A]';
 
 const LeadFormField = ({
   id,
@@ -16,7 +16,7 @@ const LeadFormField = ({
   required = false,
 }) => (
   <div className="space-y-2">
-    <Label htmlFor={id} className="text-gray-300 text-xs uppercase tracking-wider">
+    <Label htmlFor={id} className="text-[#0A0B0A] text-xs font-mono uppercase tracking-[0.14em]">
       {label}
     </Label>
     <Input

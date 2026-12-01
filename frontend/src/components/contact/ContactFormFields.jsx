@@ -11,15 +11,17 @@ import {
 } from '../ui/select';
 
 const inputClass =
-  'bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus-visible:ring-emerald-500/40';
+  'bg-white border-black/15 text-[#0A0B0A] placeholder:text-neutral-400 focus-visible:ring-[#22E55A] focus-visible:border-[#0A0B0A]';
 
-const labelClass = 'text-gray-300 text-xs uppercase tracking-wider';
+const labelClass = 'text-[#0A0B0A] text-xs font-mono uppercase tracking-wider font-medium';
 
 const ContactFormFields = ({ form, update, onInterestChange, interestOptions }) => (
   <>
     <div className="grid sm:grid-cols-2 gap-4">
-      <div className="space-y-2">
-        <Label htmlFor="contact-name" className={labelClass}>Full Name</Label>
+      <div className="space-y-1.5">
+        <Label htmlFor="contact-name" className={labelClass}>
+          Full Name
+        </Label>
         <Input
           id="contact-name"
           data-testid="contact-fullname"
@@ -30,8 +32,10 @@ const ContactFormFields = ({ form, update, onInterestChange, interestOptions }) 
           className={inputClass}
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="contact-phone" className={labelClass}>Phone</Label>
+      <div className="space-y-1.5">
+        <Label htmlFor="contact-phone" className={labelClass}>
+          Phone
+        </Label>
         <Input
           id="contact-phone"
           data-testid="contact-phone"
@@ -44,8 +48,10 @@ const ContactFormFields = ({ form, update, onInterestChange, interestOptions }) 
       </div>
     </div>
 
-    <div className="space-y-2">
-      <Label htmlFor="contact-email" className={labelClass}>Email</Label>
+    <div className="space-y-1.5">
+      <Label htmlFor="contact-email" className={labelClass}>
+        Work Email
+      </Label>
       <Input
         id="contact-email"
         data-testid="contact-email"
@@ -58,23 +64,25 @@ const ContactFormFields = ({ form, update, onInterestChange, interestOptions }) 
       />
     </div>
 
-    <div className="space-y-2">
-      <Label htmlFor="contact-interest" className={labelClass}>Interest</Label>
+    <div className="space-y-1.5">
+      <Label htmlFor="contact-interest" className={labelClass}>
+        Deployment Scope
+      </Label>
       <Select value={form.interest} onValueChange={onInterestChange}>
         <SelectTrigger
           id="contact-interest"
           data-testid="contact-interest"
-          className="bg-white/5 border-white/10 text-white focus:ring-emerald-500/40 data-[placeholder]:text-gray-600"
+          className="bg-white border-black/15 text-[#0A0B0A] focus:ring-[#22E55A] data-[placeholder]:text-neutral-400"
         >
-          <SelectValue placeholder="What are you interested in?" />
+          <SelectValue placeholder="Select primary requirement" />
         </SelectTrigger>
-        <SelectContent className="bg-[#0e0e10] border-white/10 text-white">
+        <SelectContent className="bg-white border-black/15 text-[#0A0B0A]">
           {interestOptions.map((option) => (
             <SelectItem
               key={option}
               value={option}
               data-testid={`contact-interest-${option.toLowerCase().replace(/\s+/g, '-')}`}
-              className="focus:bg-emerald-500/10 focus:text-emerald-400"
+              className="focus:bg-[#22E55A]/20 focus:text-[#0A0B0A]"
             >
               {option}
             </SelectItem>
@@ -83,20 +91,21 @@ const ContactFormFields = ({ form, update, onInterestChange, interestOptions }) 
       </Select>
     </div>
 
-    <div className="space-y-2">
-      <Label htmlFor="contact-message" className={labelClass}>Message</Label>
+    <div className="space-y-1.5">
+      <Label htmlFor="contact-message" className={labelClass}>
+        Project Details
+      </Label>
       <Textarea
         id="contact-message"
         data-testid="contact-message"
         value={form.message}
         onChange={update('message')}
-        placeholder="Tell us about your project, timeline, towers, integrations…"
+        placeholder="City, project units, launch timeline, and sample flat plans"
         rows={4}
         className={`${inputClass} resize-none`}
       />
     </div>
 
-    {/* Anti-spam honeypot trap - invisible to humans, catches automated bots */}
     <input
       type="text"
       name="botcheck"

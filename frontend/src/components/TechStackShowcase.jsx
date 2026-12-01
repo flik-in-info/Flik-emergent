@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useMemo } from 'react';
 import { telemetry } from '../utils/telemetry';
 import {
   Orbit,
@@ -6,15 +6,10 @@ import {
   Activity,
   Zap,
   Layers,
-  Radio,
   Eye,
-  Crosshair,
-  Maximize2,
-  Sparkles,
-  CheckCircle2,
   Cpu,
   Globe2,
-  Volume2
+  ShieldCheck,
 } from 'lucide-react';
 import {
   UnrealEngineLogo,
@@ -30,84 +25,70 @@ import {
   SamsungLogo,
   EpsonLogo,
   AnthropicLogo,
-  MatterportLogo,
-  MatterportEmblem
+  MatterportEmblem,
 } from './TechLogos';
 import { images } from '../data/mock';
 
-// Complete enterprise tech stack partners with official brand signatures, coordinates, and architectural telemetry
 const TECH_PARTNERS = [
   {
     id: 'unreal',
     name: 'Unreal Engine 5',
     vendor: 'Epic Games',
-    category: 'Core 3D Engine',
+    category: 'Engine Pipeline',
     layer: '3d',
-    tag: 'Nanite & Lumen 5.4+',
-    description: 'Nanite virtualized micro-polygon geometry and Lumen dynamic real-time global illumination delivering uncompromised architectural photorealism at a locked 60 FPS.',
+    tag: 'Nanite & Lumen',
+    description:
+      'Virtual micro-polygon geometry and dynamic global illumination rendering residential interiors and exteriors live at high frame rates.',
     stats: '60 FPS Ultra-HD',
-    latency: '< 16.6ms frame',
-    bandwidth: '48 GB/s VRAM',
-    accent: '#00a2ff',
-    glow: 'rgba(0, 162, 255, 0.5)',
+    latency: '< 16.6ms Frame',
     coords: { x: -14, y: -18 },
-    mobileCol: 1,
     Logo: UnrealEngineLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'nvidia',
     name: 'NVIDIA RTX',
     vendor: 'NVIDIA Corporation',
-    category: 'Neural Cloud Streaming',
+    category: 'GPU Cloud Streaming',
     layer: '3d',
-    tag: 'DLSS 3.5 & RTX Cloud',
-    description: 'Official NVIDIA Inception member architecture, DLSS 3.5 AI neural ray reconstruction, and hardware-accelerated RTX cloud servers streaming interactive 3D with sub-50ms latency.',
-    stats: 'Sub-50ms Latency',
-    latency: 'DLSS 3.5 Neural',
-    bandwidth: '100 Gbps Network',
-    accent: '#76b900',
-    glow: 'rgba(118, 185, 0, 0.55)',
+    tag: 'DLSS & RTX Cloud',
+    description:
+      'Hardware ray reconstruction and dedicated RTX cloud streaming delivering crisp interactive scenes straight to standard mobile and laptop browsers.',
+    stats: 'Sub-50ms Stream',
+    latency: 'DLSS Neural',
     coords: { x: 14, y: -18 },
-    mobileCol: 2,
     Logo: NvidiaLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'epic',
     name: 'Epic Games',
     vendor: 'Epic Games Ecosystem',
-    category: 'Runtime Architecture',
+    category: 'Surface Materials',
     layer: '3d',
-    tag: 'Unreal Enterprise',
-    description: 'Direct enterprise engine pipeline, Megascans physical photogrammetry library, and custom real-time shaders engineered specifically for developer digital twin portals.',
-    stats: 'Enterprise License',
-    latency: 'Sub-Pixel Precision',
-    bandwidth: 'PBR Material Pipeline',
-    accent: '#ffffff',
-    glow: 'rgba(255, 255, 255, 0.45)',
-    coords: { x: -29, y: -30 },
-    mobileCol: 1,
+    tag: 'Quixel Megascans',
+    description:
+      'Scanned Italian marbles, veneers, stone tiles, and physically calibrated architectural materials matching developer finish schedules.',
+    stats: 'Calibrated PBR',
+    latency: 'Physical Shaders',
+    coords: { x: -30, y: -30 },
     Logo: EpicGamesLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'cesium',
     name: 'Cesium 3D',
     vendor: 'Cesium GS',
-    category: 'Geospatial & 3D Tiles',
+    category: 'Geospatial Terrain',
     layer: 'cloud',
-    tag: '3D Tiles OGC Standard',
-    description: 'Open-standard 3D Tiles pipeline streaming high-precision terrain, global digital elevation models, and surrounding contextual urban architecture with zero manual decimation.',
-    stats: 'Global Coverage',
-    latency: 'OGC Standard',
-    bandwidth: '1.4 GB/s Streaming',
-    accent: '#00d4b8',
-    glow: 'rgba(0, 212, 184, 0.5)',
-    coords: { x: -18, y: 15 },
-    mobileCol: 2,
+    tag: '3D Tiles OGC',
+    description:
+      'Open-standard geospatial terrain and surrounding urban elevation context anchoring view corridors accurately across forty residential floors.',
+    stats: 'WGS84 Accurate',
+    latency: 'OGC 3D Tiles',
+    coords: { x: -19, y: 17 },
     Logo: CesiumLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'aws',
@@ -115,53 +96,44 @@ const TECH_PARTNERS = [
     vendor: 'Amazon Web Services',
     category: 'Global Edge Delivery',
     layer: 'cloud',
-    tag: 'CloudFront Edge CDN',
-    description: 'Amazon Web Services CloudFront edge points of presence across 90+ global metropolitan hubs, multi-region failover clusters, and 99.9% uptime enterprise SLA guarantees.',
-    stats: '99.9% Uptime SLA',
-    latency: '300+ Edge POPs',
-    bandwidth: 'Multi-Tbps Edge',
-    accent: '#ff9900',
-    glow: 'rgba(255, 153, 0, 0.5)',
-    coords: { x: 18, y: 15 },
-    mobileCol: 1,
+    tag: 'CloudFront CDN',
+    description:
+      'Multi-region edge infrastructure ensuring NRI buyers across Dubai, London, Singapore, and the US load interactive walkthrough links smoothly.',
+    stats: 'Global Edge POPs',
+    latency: 'High Availability',
+    coords: { x: 19, y: 17 },
     Logo: AwsLogo,
-    logoClass: 'w-9 h-7 sm:w-10 sm:h-8'
+    logoClass: 'w-9 h-7',
   },
   {
     id: 'google-maps',
     name: 'Google 3D Maps',
     vendor: 'Google Cloud Geospatial',
-    category: 'Photorealistic Urban Context',
+    category: 'Urban Surrounding Mesh',
     layer: 'cloud',
-    tag: 'Photorealistic 3D Tiles',
-    description: 'Direct ingestion of Google Photorealistic 3D city mesh, high-resolution satellite imagery, surrounding road infrastructure, and dynamic solar shadow simulations for prospective buyers.',
+    tag: 'Photorealistic 3D',
+    description:
+      'Surrounding city blocks, arterial highways, and coastline geometry aligned strictly to plot boundaries and cardinal solar orientation.',
     stats: '2,500+ Cities',
-    latency: 'Live API Sync',
-    bandwidth: 'Photogrammetry Mesh',
-    accent: '#4285f4',
-    glow: 'rgba(66, 133, 244, 0.5)',
-    coords: { x: 29, y: -30 },
-    mobileCol: 2,
+    latency: 'Geospatial Mesh',
+    coords: { x: 30, y: -30 },
     Logo: GoogleMapsLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'meta',
     name: 'Meta Quest & WebXR',
     vendor: 'Meta Platforms',
-    category: 'Spatial VR Immersion',
+    category: 'Untethered WebXR',
     layer: 'spatial',
-    tag: 'Untethered VR & WebXR',
-    description: 'Zero-friction browser WebXR and Meta Quest 3 untethered spatial walkthroughs tailored for developer experience centers, sales lounges, and remote global buyer consultations.',
-    stats: 'Zero-Install VR',
+    tag: 'Browser WebXR',
+    description:
+      'Zero-install browser WebXR support available when developer experience galleries include untethered headset walk-ins.',
+    stats: 'WebXR Ready',
     latency: '90Hz Refresh',
-    bandwidth: 'Stereoscopic 3D',
-    accent: '#0081fb',
-    glow: 'rgba(0, 129, 251, 0.5)',
-    coords: { x: -34, y: -2 },
-    mobileCol: 1,
+    coords: { x: -36, y: -2 },
     Logo: MetaLogo,
-    logoClass: 'w-8 h-7 sm:w-9 sm:h-8'
+    logoClass: 'w-8 h-7',
   },
   {
     id: 'apple',
@@ -169,750 +141,389 @@ const TECH_PARTNERS = [
     vendor: 'Apple Inc.',
     category: 'Spatial Computing',
     layer: 'spatial',
-    tag: 'visionOS Native',
-    description: 'Ultra-high-density spatial computing and spatial audio rendering tailored for ultra-high-net-worth real estate developer presentations, luxury penthouses, and private viewings.',
-    stats: '4K Micro-OLED Per Eye',
-    latency: '12ms Photon-to-Motion',
-    bandwidth: 'True Spatial Audio',
-    accent: '#e2e8f0',
-    glow: 'rgba(226, 232, 240, 0.45)',
-    coords: { x: 34, y: -2 },
-    mobileCol: 2,
+    tag: 'visionOS Optics',
+    description:
+      'High-density spatial optical clarity supported for private promoter suites and penthouse flagship previews.',
+    stats: 'Micro-OLED 4K',
+    latency: 'Stereo Optics',
+    coords: { x: 36, y: -2 },
     Logo: AppleLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'autodesk',
     name: 'Autodesk BIM',
     vendor: 'Autodesk Inc.',
-    category: 'CAD / BIM Interop',
+    category: 'CAD / BIM Pipeline',
     layer: '3d',
-    tag: 'Revit & 3ds Max Sync',
-    description: 'Direct pipeline synchronization with Revit, 3ds Max, and IFC BIM architectural models for instant structural revisions and floorplan updates without manual 3D remodeling.',
-    stats: 'Live BIM Sync',
-    latency: 'Zero Data Loss',
-    bandwidth: 'IFC / RVT Native',
-    accent: '#ff334b',
-    glow: 'rgba(255, 51, 75, 0.5)',
-    coords: { x: -30, y: 28 },
-    mobileCol: 1,
+    tag: 'Revit & 3ds Max',
+    description:
+      'Direct ingestion of architectural CAD, Revit, and BIM blueprints enabling 2 to 4 week developer deployments without manual geometry rebuilding.',
+    stats: '2–4 Week Build',
+    latency: 'IFC / RVT Native',
+    coords: { x: -32, y: 29 },
     Logo: AutodeskLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'matterport',
     name: 'Matterport & Scans',
     vendor: 'Matterport Inc.',
-    category: 'Reality Capture LiDAR',
+    category: 'LiDAR Reality Capture',
     layer: '3d',
-    tag: 'Digital Twin LiDAR',
-    description: 'Sub-centimeter LiDAR reality capture for as-built architectural verification, construction milestone tracking, and physical sample apartment digital twins linked to live inventory.',
-    stats: '0.1% Tolerance',
-    latency: 'Cortex AI 3D',
-    bandwidth: 'LiDAR Point Cloud',
-    accent: '#ff3158',
-    glow: 'rgba(255, 49, 88, 0.5)',
-    coords: { x: -10, y: 32 },
-    mobileCol: 2,
+    tag: 'As-Built LiDAR',
+    description:
+      'Centimeter-accurate LiDAR interior captures aligned directly alongside upcoming floor configurations and material options.',
+    stats: 'LiDAR Verified',
+    latency: 'Point Cloud Sync',
+    coords: { x: -11, y: 33 },
     Logo: MatterportEmblem,
-    fullLogo: MatterportLogo,
-    logoClass: 'w-8 h-8 sm:w-9 sm:h-9'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'elevenlabs',
     name: 'ElevenLabs AI',
     vendor: 'ElevenLabs',
-    category: 'Generative Audio Voice',
+    category: 'Multilingual Audio',
     layer: 'ai',
-    tag: 'Multilingual Intelligence',
-    description: 'Ultra-low latency multilingual AI architectural narration, dynamically guiding prospective buyers through unit layouts, sunlight paths, and balcony panoramas in 29+ languages.',
+    tag: 'ElevenLabs Grants',
+    description:
+      'Multilingual voice narration workflows supporting guided project orientation across Indian and international buyer languages.',
     stats: '29+ Languages',
-    latency: '< 150ms Latency',
-    bandwidth: 'Neural TTS Voice',
-    accent: '#a855f7',
-    glow: 'rgba(168, 85, 247, 0.55)',
-    coords: { x: 10, y: 32 },
-    mobileCol: 1,
+    latency: 'Low-Latency TTS',
+    coords: { x: 11, y: 33 },
     Logo: ElevenLabsLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'samsung',
     name: 'Samsung Enterprise',
     vendor: 'Samsung Electronics',
-    category: 'Experience Center Displays',
+    category: 'Gallery MicroLED',
     layer: 'spatial',
-    tag: 'The Wall MicroLED',
-    description: 'Hardware optimization for ultra-wide The Wall MicroLED video walls and high-precision capacitive touch tables installed in developer experiential sales galleries.',
+    tag: 'The Wall Displays',
+    description:
+      'Synchronized control pairing large-format MicroLED gallery walls directly with handheld advisor tablets inside sales lounges.',
     stats: '8K HDR Native',
-    latency: '120Hz Native Sync',
-    bandwidth: 'Black Seal Optical',
-    accent: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.5)',
-    coords: { x: 30, y: 28 },
-    mobileCol: 2,
+    latency: 'Multi-Panel Sync',
+    coords: { x: 32, y: 29 },
     Logo: SamsungLogo,
-    logoClass: 'w-12 h-6 sm:w-14 sm:h-7'
+    logoClass: 'w-12 h-6',
   },
   {
     id: 'epson',
     name: 'Epson Pro Laser',
     vendor: 'Epson America',
-    category: 'Immersive Projection',
+    category: 'Gallery Projection',
     layer: 'spatial',
-    tag: 'Cave Projection 360°',
-    description: 'Multi-projector geometric warping, edge-blending and optical color calibration for 270° and 360° cave projection sales galleries and immersive walkthrough domes.',
+    tag: 'Multi-Projector',
+    description:
+      'Geometric blending and color calibration supporting wrap-around architectural projection rooms at experience centers.',
     stats: '30,000 Lumens',
-    latency: '4K Enhancement',
-    bandwidth: '3LCD Laser Array',
-    accent: '#60a5fa',
-    glow: 'rgba(96, 165, 250, 0.5)',
-    coords: { x: 0, y: -34 },
-    mobileCol: 1,
+    latency: '3LCD Laser Array',
+    coords: { x: 0, y: -35 },
     Logo: EpsonLogo,
-    logoClass: 'w-12 h-6 sm:w-14 sm:h-7'
+    logoClass: 'w-12 h-6',
   },
   {
     id: 'anthropic',
-    name: 'Anthropic AI',
+    name: 'Claude AI',
     vendor: 'Anthropic PBC',
-    category: 'Spatial Reasoning Engine',
+    category: 'Spatial Copilot R&D',
     layer: 'ai',
-    tag: 'Architectural Intelligence',
-    description: 'Natural language spatial copilot intelligence allowing sales teams and buyers to ask complex questions regarding sunlight hours, view corridors, floorplan dimensions, and unit specs.',
-    stats: 'Context Intelligence',
-    latency: 'Real-Time Insights',
-    bandwidth: 'Claude Spatial Core',
-    accent: '#d97706',
-    glow: 'rgba(217, 119, 6, 0.5)',
-    coords: { x: 0, y: 22 },
-    mobileCol: 2,
+    tag: 'Claude Startups',
+    description:
+      'Natural language buyer assistance workflows exploring sunlight hours, apartment dimensions, and finish comparisons.',
+    stats: 'Claude Startups',
+    latency: 'Reasoning Core',
+    coords: { x: 0, y: 24 },
     Logo: AnthropicLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8'
-  }
+    logoClass: 'w-7 h-7',
+  },
 ];
 
 const ARCHITECTURE_LAYERS = [
-  { id: 'all', label: 'All Protocols', count: 14, icon: Orbit },
-  { id: '3d', label: '3D Engine & CAD', count: 5, icon: Cpu },
-  { id: 'cloud', label: 'Cloud & Geospatial', count: 3, icon: Globe2 },
-  { id: 'spatial', label: 'Spatial Hardware', count: 4, icon: Eye },
-  { id: 'ai', label: 'AI Intelligence', count: 2, icon: Sparkles }
+  { id: 'all', label: 'All Partners', count: 14, icon: Orbit },
+  { id: '3d', label: 'Engine & BIM', count: 5, icon: Cpu },
+  { id: 'cloud', label: 'Cloud & Maps', count: 3, icon: Globe2 },
+  { id: 'spatial', label: 'Gallery Hardware', count: 4, icon: Eye },
+  { id: 'ai', label: 'AI Ecosystems', count: 2, icon: Layers },
 ];
 
 const TechStackShowcase = () => {
   const [activePartnerId, setActivePartnerId] = useState('unreal');
-  const [viewMode, setViewMode] = useState('constellation'); // 'constellation' | 'matrix'
   const [hoveredPartnerId, setHoveredPartnerId] = useState(null);
+  const [viewMode, setViewMode] = useState('diagram'); // 'diagram' | 'matrix'
   const [selectedLayer, setSelectedLayer] = useState('all');
-  const [autoTourActive, setAutoTourActive] = useState(false);
-  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
-  const [radarAngle, setRadarAngle] = useState(0);
-
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
 
   const activePartner = useMemo(() => {
-    return TECH_PARTNERS.find((p) => p.id === (hoveredPartnerId || activePartnerId)) || TECH_PARTNERS[0];
+    return (
+      TECH_PARTNERS.find((p) => p.id === (hoveredPartnerId || activePartnerId)) ||
+      TECH_PARTNERS[0]
+    );
   }, [hoveredPartnerId, activePartnerId]);
-
-  // Handle 3D Parallax Tilt with smoothing
-  const handleMouseMove = useCallback((e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const normX = (e.clientX - centerX) / (rect.width / 2);
-    const normY = (e.clientY - centerY) / (rect.height / 2);
-
-    setMouseTilt({
-      x: Math.max(-1, Math.min(1, normX)),
-      y: Math.max(-1, Math.min(1, normY))
-    });
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    setMouseTilt({ x: 0, y: 0 });
-    setHoveredPartnerId(null);
-  }, []);
-
-  // Continuous subtle radar sweep animation
-  useEffect(() => {
-    let animId;
-    const startTime = Date.now();
-    const animate = () => {
-      const elapsed = (Date.now() - startTime) / 1000;
-      setRadarAngle((elapsed * 35) % 360); // 35 deg per sec
-      animId = requestAnimationFrame(animate);
-    };
-    animId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animId);
-  }, []);
-
-  // Auto-tour rotation every 4 seconds if enabled
-  useEffect(() => {
-    if (!autoTourActive) return;
-    const interval = setInterval(() => {
-      setActivePartnerId((curr) => {
-        const idx = TECH_PARTNERS.findIndex((p) => p.id === curr);
-        const nextIdx = (idx + 1) % TECH_PARTNERS.length;
-        return TECH_PARTNERS[nextIdx].id;
-      });
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [autoTourActive]);
-
-  // Canvas particle starfield & streaming photon beam rendering
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animId;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    // Generate static ambient star particles
-    const stars = Array.from({ length: 45 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 1.5 + 0.5,
-      alpha: Math.random() * 0.5 + 0.2,
-      speed: Math.random() * 0.15 + 0.05
-    }));
-
-    // Photon packets streaming from active node to center
-    const photons = Array.from({ length: 6 }, (_, i) => ({
-      progress: i / 6,
-      speed: 0.012
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      // Render cosmic ambient dust
-      stars.forEach((star) => {
-        star.y -= star.speed;
-        if (star.y < 0) star.y = height;
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Render flowing data photons between active partner and center hub
-      if (activePartner) {
-        const centerX = width / 2;
-        const centerY = height / 2;
-        const targetX = centerX + (activePartner.coords.x / 100) * width;
-        const targetY = centerY + (activePartner.coords.y / 100) * height;
-
-        photons.forEach((p) => {
-          p.progress += p.speed;
-          if (p.progress > 1) p.progress = 0;
-
-          // Interpolate from node to center
-          const curX = targetX + (centerX - targetX) * p.progress;
-          const curY = targetY + (centerY - targetY) * p.progress;
-
-          ctx.fillStyle = activePartner.accent || '#10b981';
-          ctx.shadowColor = activePartner.accent || '#10b981';
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.arc(curX, curY, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        });
-      }
-
-      animId = requestAnimationFrame(render);
-    };
-
-    animId = requestAnimationFrame(render);
-
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [activePartner]);
-
-  const handleSelectPartner = (partner) => {
-    setActivePartnerId(partner.id);
-    setAutoTourActive(false);
-    telemetry.ctaClick(`tech_partner_${partner.id}`);
-  };
 
   const filteredPartners = useMemo(() => {
     if (selectedLayer === 'all') return TECH_PARTNERS;
     return TECH_PARTNERS.filter((p) => p.layer === selectedLayer);
   }, [selectedLayer]);
 
+  const handleSelectPartner = (partner) => {
+    setActivePartnerId(partner.id);
+    telemetry.ctaClick(`tech_partner_${partner.id}`);
+  };
+
   return (
-    <div className="relative overflow-hidden" id="industry-leaders">
-      {/* Background Volumetric Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] sm:w-[1100px] h-[450px] bg-gradient-to-tr from-emerald-500/[0.05] via-cyan-500/[0.03] to-purple-500/[0.02] blur-[150px] rounded-full pointer-events-none" />
-
-      {/* Cybernetic Section Header */}
-      <div className="text-center max-w-4xl mx-auto mb-5 relative px-3 sm:px-4">
-        {/* Live Status Badge */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 sm:px-3.5 py-1.5 sm:py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase mb-2.5 shadow-[0_0_25px_rgba(16,185,129,0.2)]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-            <span>
-              Enterprise <span className="hidden sm:inline">Technology</span>
-              <span className="sm:hidden">Tech</span> Stack
-            </span>
-          </span>
-          <span className="text-white/30">•</span>
-          <span className="text-emerald-300 font-semibold">14/14 Protocols Online</span>
+    <div id="industry-leaders">
+      {/* Header & Clean Mode Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div>
+          <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08]">
+            Built on production 3D and cloud standards.
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+            Every architectural partner and streaming protocol powering photorealistic interiors, accurate skyline geometry, and instant browser delivery.
+          </p>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-tight leading-tight">
-          Powered by Industry Leaders
-        </h2>
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-white border border-black/12 gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('diagram');
+              telemetry.ctaClick('tech_view_diagram');
+            }}
+            className={`flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              viewMode === 'diagram'
+                ? 'bg-[#0A0B0A] text-white font-semibold'
+                : 'text-neutral-600 hover:text-black'
+            }`}
+          >
+            <Orbit className={`w-4 h-4 shrink-0 ${viewMode === 'diagram' ? 'text-[#22E55A]' : ''}`} />
+            <span>System Diagram</span>
+          </button>
 
-        <p className="text-gray-400 text-xs sm:text-sm mt-2 leading-relaxed max-w-2xl mx-auto font-light">
-          Direct Unreal Engine 5, hardware, and neural cloud streaming delivering cinema fidelity and sub-50ms latency worldwide.
-        </p>
-
-        {/* View Switcher & Live Tour Control */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-xl">
-            <button
-              onClick={() => {
-                setViewMode('constellation');
-                telemetry.ctaClick('tech_view_constellation');
-              }}
-              className={`flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-all duration-300 ${
-                viewMode === 'constellation'
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              <Orbit className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Orbit Constellation</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setViewMode('matrix');
-                telemetry.ctaClick('tech_view_matrix');
-              }}
-              className={`flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-all duration-300 ${
-                viewMode === 'matrix'
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              <LayoutGrid className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Architecture Matrix</span>
-            </button>
-          </div>
-
-          {/* Auto-Tour Toggle Button */}
-          {viewMode === 'constellation' && (
-            <button
-              onClick={() => {
-                setAutoTourActive(!autoTourActive);
-                telemetry.ctaClick(`tech_autotour_${!autoTourActive}`);
-              }}
-              className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono transition-all duration-300 border backdrop-blur-md ${
-                autoTourActive
-                  ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                  : 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-white'
-              }`}
-            >
-              <Radio className={`w-3.5 h-3.5 ${autoTourActive ? 'animate-pulse text-cyan-300' : ''}`} />
-              <span>{autoTourActive ? 'Auto-Scan: Active' : 'Live Radar Tour'}</span>
-            </button>
-          )}
-        </div>
-
-        {/* Architectural Layer Filter Chips (Single Swipeable Row on Phones) */}
-        <div className="mt-3 flex sm:flex-wrap items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 -mx-1 px-1">
-          {ARCHITECTURE_LAYERS.map((layer) => {
-            const isCurrent = selectedLayer === layer.id;
-            const Icon = layer.icon;
-            return (
-              <button
-                key={layer.id}
-                onClick={() => {
-                  setSelectedLayer(layer.id);
-                  telemetry.ctaClick(`tech_layer_${layer.id}`);
-                }}
-                className={`shrink-0 flex items-center gap-1.5 min-h-[40px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1 rounded-lg text-[11px] font-mono transition-all duration-300 border ${
-                  isCurrent
-                    ? 'bg-white/[0.1] border-emerald-400/50 text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]'
-                    : 'bg-white/[0.02] sm:bg-transparent border-white/10 sm:border-white/5 text-gray-400 sm:text-gray-500 hover:text-gray-300 hover:border-white/10'
-                }`}
-              >
-                <Icon className={`w-3 h-3 shrink-0 ${isCurrent ? 'text-emerald-400' : 'text-gray-500'}`} />
-                <span>{layer.label}</span>
-                <span className="text-[10px] opacity-60">({layer.count})</span>
-              </button>
-            );
-          })}
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('matrix');
+              telemetry.ctaClick('tech_view_matrix');
+            }}
+            className={`flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              viewMode === 'matrix'
+                ? 'bg-[#0A0B0A] text-white font-semibold'
+                : 'text-neutral-600 hover:text-black'
+            }`}
+          >
+            <LayoutGrid className={`w-4 h-4 shrink-0 ${viewMode === 'matrix' ? 'text-[#22E55A]' : ''}`} />
+            <span>All 14 Partners</span>
+          </button>
         </div>
       </div>
 
-      {/* VIEW MODE 1: HOLOGRAPHIC 3D ORBIT CONSTELLATION */}
-      {viewMode === 'constellation' && (
-        <div className="relative max-w-6xl mx-auto px-4">
-          {/* Desktop Interactive 3D Holographic Canvas */}
-          <div
-            ref={containerRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-              perspective: '1200px'
-            }}
-            className="hidden md:block relative w-full h-[395px] rounded-3xl bg-[#070709]/90 border border-white/10 backdrop-blur-2xl overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,0.9),0_20px_50px_rgba(0,0,0,0.5)]"
-          >
-            {/* HTML5 Canvas for Starfield & Flowing Data Photons */}
-            <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-10" />
-
-            {/* Holographic 3D Tilt Stage */}
-            <div
-              style={{
-                transform: `rotateX(${-mouseTilt.y * 5}deg) rotateY(${mouseTilt.x * 7}deg)`,
-                transformStyle: 'preserve-3d',
-                transition: 'transform 0.15s cubic-bezier(0.2, 0, 0, 1)'
+      {/* Swipeable Protocol Filter Rail */}
+      <div className="flex sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 -mx-1 px-1">
+        {ARCHITECTURE_LAYERS.map((layer) => {
+          const isCurrent = selectedLayer === layer.id;
+          const Icon = layer.icon;
+          return (
+            <button
+              key={layer.id}
+              type="button"
+              onClick={() => {
+                setSelectedLayer(layer.id);
+                telemetry.ctaClick(`tech_layer_${layer.id}`);
               }}
-              className="absolute inset-0 w-full h-full"
+              className={`shrink-0 flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                isCurrent
+                  ? 'bg-[#22E55A] text-[#0A0B0A] border-[#0A0B0A] font-semibold'
+                  : 'bg-white border-black/12 text-neutral-700 hover:border-black hover:text-black'
+              }`}
             >
-              {/* Radar & Orbital SVG Compass */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  {/* Central Energy Reactor Radial Glow */}
-                  <radialGradient id="reactorGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
-                    <stop offset="50%" stopColor="#10b981" stopOpacity="0.04" />
-                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-                  </radialGradient>
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{layer.label}</span>
+              <span className="font-mono text-[11px] opacity-75">({layer.count})</span>
+            </button>
+          );
+        })}
+      </div>
 
-                  {/* Active Laser Beam Gradient */}
-                  <linearGradient id="laserBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.9" />
-                    <stop offset="60%" stopColor={activePartner.accent || '#34d399'} stopOpacity="0.8" />
-                    <stop offset="100%" stopColor={activePartner.accent || '#10b981'} stopOpacity="0.3" />
-                  </linearGradient>
+      {/* VIEW MODE 1: WHITE ARCHITECTURAL SYSTEM DIAGRAM */}
+      {viewMode === 'diagram' && (
+        <div>
+          {/* Desktop Interactive Schematic Board */}
+          <div className="hidden md:block relative w-full h-[425px] rounded-2xl bg-schematic-grid border border-black/12 overflow-hidden">
+            {/* Crisp Vector Hairlines & Active Signal Trace */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50%" cy="50%" r="120" fill="none" stroke="rgba(10,11,10,0.08)" strokeDasharray="3 5" />
+              <circle cx="50%" cy="50%" r="195" fill="none" stroke="rgba(10,11,10,0.06)" strokeDasharray="4 8" />
+              <circle cx="50%" cy="50%" r="265" fill="none" stroke="rgba(10,11,10,0.045)" strokeDasharray="2 6" />
 
-                  {/* Rotating Radar Sweep Gradient */}
-                  <linearGradient id="radarSweep" x1="50%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stopColor="transparent" stopOpacity="0" />
-                    <stop offset="90%" stopColor="#10b981" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#34d399" stopOpacity="0.25" />
-                  </linearGradient>
-                </defs>
+              {filteredPartners.map((p) => (
+                <line
+                  key={`trace-${p.id}`}
+                  x1="50%"
+                  y1="50%"
+                  x2={`${50 + p.coords.x}%`}
+                  y2={`${50 + p.coords.y}%`}
+                  stroke="rgba(10,11,10,0.08)"
+                  strokeWidth="1"
+                />
+              ))}
 
-                {/* Central Ambient Glow */}
-                <circle cx="50%" cy="50%" r="320" fill="url(#reactorGlow)" />
+              {activePartner && (
+                <line
+                  x1="50%"
+                  y1="50%"
+                  x2={`${50 + activePartner.coords.x}%`}
+                  y2={`${50 + activePartner.coords.y}%`}
+                  stroke="#22E55A"
+                  strokeWidth="2.5"
+                />
+              )}
+            </svg>
 
-                {/* Outer Cybernetic Guideline Rings */}
-                <circle cx="50%" cy="50%" r="120" fill="none" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 6" />
-                <circle cx="50%" cy="50%" r="195" fill="none" stroke="rgba(255,255,255,0.04)" strokeDasharray="5 10" />
-                <circle cx="50%" cy="50%" r="255" fill="none" stroke="rgba(255,255,255,0.025)" strokeDasharray="2 8" />
-
-                {/* Rotating Cybernetic Radar Scanner */}
-                <g style={{ transform: `rotate(${radarAngle}deg)`, transformOrigin: '50% 50%' }}>
-                  <line
-                    x1="50%"
-                    y1="50%"
-                    x2="85%"
-                    y2="50%"
-                    stroke="url(#radarSweep)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="85%" cy="50%" r="3" fill="#34d399" opacity="0.6" />
-                </g>
-
-                {/* Compass Degree Coordinates */}
-                <text x="50%" y="32" textAnchor="middle" fill="rgba(255,255,255,0.15)" fontSize="9" fontFamily="monospace">
-                  000° NORTH
-                </text>
-                <text x="50%" y="96%" textAnchor="middle" fill="rgba(255,255,255,0.15)" fontSize="9" fontFamily="monospace">
-                  180° SOUTH
-                </text>
-                <text x="35" y="50%" textAnchor="middle" fill="rgba(255,255,255,0.15)" fontSize="9" fontFamily="monospace">
-                  270° WEST
-                </text>
-                <text x="96%" y="50%" textAnchor="middle" fill="rgba(255,255,255,0.15)" fontSize="9" fontFamily="monospace">
-                  090° EAST
-                </text>
-
-                {/* Ambient Inter-Node Mesh Web lines */}
-                {filteredPartners.map((p, i) => {
-                  if (i % 3 !== 0) return null;
-                  const nextP = filteredPartners[(i + 1) % filteredPartners.length];
-                  return (
-                    <line
-                      key={`mesh-${p.id}-${nextP.id}`}
-                      x1={`${50 + p.coords.x}%`}
-                      y1={`${50 + p.coords.y}%`}
-                      x2={`${50 + nextP.coords.x}%`}
-                      y2={`${50 + nextP.coords.y}%`}
-                      stroke="rgba(255,255,255,0.03)"
-                      strokeWidth="1"
-                    />
-                  );
-                })}
-
-                {/* Active Dynamic Laser Energy Beam */}
-                {activePartner && (
-                  <g>
-                    {/* Outer Beam Halo */}
-                    <line
-                      x1="50%"
-                      y1="50%"
-                      x2={`${50 + activePartner.coords.x}%`}
-                      y2={`${50 + activePartner.coords.y}%`}
-                      stroke={activePartner.accent || '#10b981'}
-                      strokeWidth="4"
-                      strokeOpacity="0.2"
-                      strokeLinecap="round"
-                    />
-                    {/* Core Laser Stream */}
-                    <line
-                      x1="50%"
-                      y1="50%"
-                      x2={`${50 + activePartner.coords.x}%`}
-                      y2={`${50 + activePartner.coords.y}%`}
-                      stroke="url(#laserBeamGrad)"
-                      strokeWidth="1.8"
-                      strokeDasharray="6 4"
-                      className="animate-pulse"
-                    />
-                  </g>
-                )}
-              </svg>
-
-              {/* Epicenter: FLIK Explorer Core Engine */}
-              <div
-                style={{
-                  transform: 'translate(-50%, -50%) translateZ(40px)'
-                }}
-                className="absolute top-1/2 left-1/2 z-20 flex flex-col items-center pointer-events-auto"
-              >
-                <div className="relative group p-4 sm:p-5 rounded-2xl bg-[#0a0a0d] border border-emerald-500/50 shadow-[0_0_60px_rgba(16,185,129,0.35)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  {/* Reactor Aura */}
-                  <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-emerald-500/30 via-cyan-500/20 to-emerald-500/30 blur-lg animate-pulse pointer-events-none" />
-
-                  <img
-                    src={images.logo}
-                    alt="Flik Explorer Core"
-                    className="h-9 w-auto relative z-10 brightness-110 drop-shadow-[0_0_15px_rgba(16,185,129,0.6)]"
-                  />
-                </div>
-
-                <div className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0a0a0d]/90 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 tracking-widest uppercase shadow-lg">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>CORE HUB ACTIVE</span>
-                </div>
+            {/* Center Core Anchor */}
+            <div
+              style={{ transform: 'translate(-50%, -50%)' }}
+              className="absolute top-1/2 left-1/2 z-20 flex flex-col items-center pointer-events-none"
+            >
+              <div className="px-4 py-3 rounded-xl bg-[#0A0B0A] border-2 border-[#22E55A] shadow-lg flex items-center justify-center">
+                <img
+                  src={images.logo}
+                  alt="Flik Explorer Core"
+                  className="h-7 w-auto"
+                />
               </div>
+              <span className="mt-1.5 px-2.5 py-0.5 rounded bg-white border border-black/15 text-[10px] font-mono uppercase tracking-wider text-[#0A0B0A]">
+                Flik Core Engine
+              </span>
+            </div>
 
-              {/* Orbiting Partner Nodes with REAL VECTOR LOGOS */}
-              {TECH_PARTNERS.map((partner) => {
-                const isSelected = activePartner.id === partner.id;
-                const isHovered = hoveredPartnerId === partner.id;
-                const matchesFilter = selectedLayer === 'all' || partner.layer === selectedLayer;
-                const LogoComponent = partner.Logo;
-                const leftPercent = 50 + partner.coords.x;
-                const topPercent = 50 + partner.coords.y;
+            {/* 14 Interactive Partner Nodes */}
+            {TECH_PARTNERS.map((partner) => {
+              const isSelected = activePartner.id === partner.id;
+              const matchesFilter = selectedLayer === 'all' || partner.layer === selectedLayer;
+              const LogoComponent = partner.Logo;
+              const leftPercent = 50 + partner.coords.x;
+              const topPercent = 50 + partner.coords.y;
 
-                // Subtle parallax depth calculation
-                const depthZ = isSelected ? 50 : 20 + Math.abs(partner.coords.x) * 0.5;
-
-                return (
+              return (
+                <button
+                  key={partner.id}
+                  type="button"
+                  style={{
+                    left: `${leftPercent}%`,
+                    top: `${topPercent}%`,
+                    transform: 'translate(-50%, -50%)',
+                    opacity: matchesFilter ? 1 : 0.25,
+                  }}
+                  onMouseEnter={() => setHoveredPartnerId(partner.id)}
+                  onMouseLeave={() => setHoveredPartnerId(null)}
+                  onClick={() => handleSelectPartner(partner)}
+                  className={`absolute z-30 cursor-pointer flex flex-col items-center transition-transform ${
+                    isSelected ? 'scale-105 z-40' : 'hover:scale-105'
+                  }`}
+                >
                   <div
-                    key={partner.id}
-                    style={{
-                      left: `${leftPercent}%`,
-                      top: `${topPercent}%`,
-                      transform: `translate(-50%, -50%) translateZ(${depthZ}px)`,
-                      opacity: matchesFilter ? 1 : 0.25,
-                      filter: matchesFilter ? 'none' : 'grayscale(100%)',
-                      transition: 'opacity 0.4s ease, filter 0.4s ease, transform 0.2s ease'
-                    }}
-                    onMouseEnter={() => setHoveredPartnerId(partner.id)}
-                    onMouseLeave={() => setHoveredPartnerId(null)}
-                    onClick={() => handleSelectPartner(partner)}
-                    className={`absolute z-30 cursor-pointer group ${
-                      isSelected ? 'scale-115 z-40' : 'hover:scale-110'
+                    className={`p-2.5 rounded-xl border transition-colors ${
+                      isSelected
+                        ? 'bg-[#0A0B0A] border-[#0A0B0A] text-[#22E55A] shadow-md'
+                        : 'bg-white border-black/15 hover:border-black text-[#0A0B0A]'
                     }`}
                   >
-                    <div
-                      style={{
-                        borderColor: isSelected ? partner.accent : undefined,
-                        boxShadow: isSelected
-                          ? `0 0 35px ${partner.glow}, inset 0 0 15px ${partner.glow}`
-                          : undefined
-                      }}
-                      className={`relative p-2.5 sm:p-3 rounded-xl border backdrop-blur-xl flex items-center justify-center transition-all duration-300 ${
-                        isSelected
-                          ? 'bg-white/[0.14] text-white ring-1'
-                          : 'bg-white/[0.04] border-white/10 hover:border-white/30 hover:bg-white/[0.08] text-gray-300 hover:text-white shadow-[0_8px_25px_rgba(0,0,0,0.6)]'
+                    <LogoComponent className={partner.logoClass} />
+                  </div>
+                  <span
+                    className={`mt-1 px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap border ${
+                      isSelected
+                        ? 'bg-[#22E55A] text-[#0A0B0A] border-[#0A0B0A] font-semibold'
+                        : 'bg-white/95 text-neutral-700 border-black/10'
+                    }`}
+                  >
+                    {partner.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Mobile 2-Column Partner Selector (Zero Truncated Names) */}
+          <div className="md:hidden mb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {filteredPartners.map((partner) => {
+                const isSelected = activePartner.id === partner.id;
+                const LogoComponent = partner.Logo;
+                return (
+                  <button
+                    key={partner.id}
+                    type="button"
+                    onClick={() => handleSelectPartner(partner)}
+                    className={`min-h-[78px] px-3 py-3 rounded-xl border flex flex-col items-center justify-center gap-2 text-center transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0A0B0A] border-[#0A0B0A] text-[#22E55A]'
+                        : 'bg-white border-black/12 text-[#0A0B0A]'
+                    }`}
+                  >
+                    <LogoComponent className="w-6 h-6 shrink-0" />
+                    <span
+                      className={`text-xs leading-tight font-medium ${
+                        isSelected ? 'text-white' : 'text-[#0A0B0A]'
                       }`}
                     >
-                      {/* Neon ping when selected */}
-                      {isSelected && (
-                        <span
-                          style={{ backgroundColor: partner.accent }}
-                          className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-4 ring-[#070709] animate-ping"
-                        />
-                      )}
-
-                      <div
-                        style={{
-                          filter: isSelected ? `drop-shadow(0 0 10px ${partner.accent})` : undefined
-                        }}
-                        className="transition-all duration-300"
-                      >
-                        <LogoComponent className={partner.logoClass} />
-                      </div>
-                    </div>
-
-                    {/* Micro HUD Brand Label */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap pointer-events-none">
-                      <div
-                        style={{
-                          borderColor: isSelected ? `${partner.accent}55` : undefined,
-                          color: isSelected ? partner.accent : undefined
-                        }}
-                        className={`text-[11px] font-medium tracking-tight px-2.5 py-0.5 rounded-md backdrop-blur-md transition-all duration-300 ${
-                          isSelected
-                            ? 'bg-[#09090c]/95 border shadow-lg font-semibold'
-                            : 'text-gray-400 group-hover:text-white bg-[#09090c]/70 border border-white/5'
-                        }`}
-                      >
-                        {partner.name}
-                      </div>
-                    </div>
-                  </div>
+                      {partner.name}
+                    </span>
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Mobile Cluster View */}
-          <div className="md:hidden">
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#09090b] border border-white/10 mb-6 shadow-2xl">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <img src={images.logo} alt="Flik Core" className="h-6 w-auto" />
-                  <span className="text-xs text-emerald-400 font-mono">14 Protocols</span>
-                </div>
-                <span className="text-[10px] font-mono text-emerald-300 uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                  Tap to Inspect
-                </span>
-              </div>
-
-              {/* Grid of official logos (2-col uncropped readable names on phones) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {filteredPartners.map((partner) => {
-                  const isSelected = activePartner.id === partner.id;
-                  const LogoComponent = partner.Logo;
-                  return (
-                    <button
-                      key={partner.id}
-                      onClick={() => handleSelectPartner(partner)}
-                      style={{
-                        borderColor: isSelected ? partner.accent : undefined,
-                        boxShadow: isSelected ? `0 0 20px ${partner.glow}` : undefined
-                      }}
-                      className={`min-h-[78px] px-2.5 py-3 rounded-xl border flex flex-col items-center justify-center gap-2 text-center transition-all duration-200 ${
-                        isSelected
-                          ? 'bg-white/[0.12] text-white'
-                          : 'bg-white/[0.03] border-white/10 text-gray-300'
-                      }`}
-                    >
-                      <LogoComponent className="w-6 h-6 shrink-0" />
-                      <span className="text-[11px] leading-tight font-medium">{partner.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Dynamic HUD Mission Control Dock */}
-          <div
-            style={{
-              borderColor: `${activePartner.accent}40`,
-              boxShadow: `0 10px 40px -10px ${activePartner.glow}`
-            }}
-            className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#0c0c10] via-[#0e0e14] to-[#0c0c10] border backdrop-blur-2xl relative transition-all duration-500 shadow-2xl"
-          >
-            {/* Top Accent Strip */}
-            <div
-              style={{ backgroundColor: activePartner.accent }}
-              className="absolute top-0 left-8 right-8 h-[2px] opacity-75 blur-[1px]"
-            />
-
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              {/* Partner Identity & Capability */}
+          {/* Live Partner Specification Bar */}
+          <div className="mt-4 rounded-xl bg-white border border-black/12 p-5 sm:p-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="flex items-start sm:items-center gap-4">
-                <div
-                  style={{
-                    borderColor: `${activePartner.accent}50`,
-                    boxShadow: `0 0 30px ${activePartner.glow}`
-                  }}
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/[0.05] border flex items-center justify-center flex-shrink-0 text-white transition-all duration-300"
-                >
-                  {React.createElement(activePartner.Logo, { className: 'w-8 h-8 sm:w-9 sm:h-9' })}
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0A0B0A] text-[#22E55A] flex items-center justify-center shrink-0">
+                  {React.createElement(activePartner.Logo, { className: 'w-7 h-7 sm:w-8 sm:h-8' })}
                 </div>
-
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h4 className="text-lg sm:text-xl font-light text-white tracking-tight">
+                    <h3 className="text-lg sm:text-xl font-medium text-[#0A0B0A] tracking-tight">
                       {activePartner.name}
-                    </h4>
-                    <span
-                      style={{
-                        backgroundColor: `${activePartner.accent}15`,
-                        borderColor: `${activePartner.accent}40`,
-                        color: activePartner.accent
-                      }}
-                      className="px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-medium"
-                    >
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded bg-[#22E55A]/20 text-[#0A0B0A] text-[11px] font-mono font-medium">
                       {activePartner.tag}
                     </span>
-                    <span className="text-xs text-gray-500 font-mono">
-                      • {activePartner.vendor}
+                    <span className="text-xs text-neutral-500 font-mono">
+                      {activePartner.vendor}
                     </span>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-2xl font-light">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-2xl">
                     {activePartner.description}
                   </p>
                 </div>
               </div>
 
-              {/* Live Architectural Benchmarks */}
-              <div className="grid grid-cols-2 lg:flex gap-2.5 flex-shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/5">
-                <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+              <div className="grid grid-cols-2 lg:flex gap-2.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-black/10">
+                <div className="px-3.5 py-2.5 rounded-lg bg-[#F6F7F6] border border-black/8 flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-[#18A844] shrink-0" />
                   <div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 block">Benchmark</span>
-                    <span className="font-mono text-emerald-300 font-semibold text-xs">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block">
+                      Standard
+                    </span>
+                    <span className="font-mono text-[#0A0B0A] font-semibold text-xs">
                       {activePartner.stats}
                     </span>
                   </div>
                 </div>
 
-                <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-2">
-                  <Zap className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                <div className="px-3.5 py-2.5 rounded-lg bg-[#F6F7F6] border border-black/8 flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-[#0A0B0A] shrink-0" />
                   <div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 block">Telemetry</span>
-                    <span className="font-mono text-cyan-300 font-semibold text-xs">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block">
+                      Protocol
+                    </span>
+                    <span className="font-mono text-[#0A0B0A] font-semibold text-xs">
                       {activePartner.latency}
                     </span>
                   </div>
@@ -923,120 +534,93 @@ const TechStackShowcase = () => {
         </div>
       )}
 
-      {/* VIEW MODE 2: HIGH-TECH ARCHITECTURE MATRIX (BENTO GRID) */}
+      {/* VIEW MODE 2: CLEAN 4-COLUMN ARCHITECTURAL MATRIX */}
       {viewMode === 'matrix' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 relative max-w-7xl mx-auto px-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-black/12 bg-white rounded-2xl overflow-hidden shadow-sm">
           {filteredPartners.map((partner) => {
             const isSelected = activePartnerId === partner.id;
             const LogoComponent = partner.Logo;
             return (
-              <div
+              <button
                 key={partner.id}
+                type="button"
                 onClick={() => handleSelectPartner(partner)}
-                style={{
-                  borderColor: isSelected ? partner.accent : undefined,
-                  boxShadow: isSelected ? `0 0 35px ${partner.glow}` : undefined
-                }}
-                className={`group relative p-6 rounded-2xl cursor-pointer transition-all duration-300 border backdrop-blur-xl flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-white/[0.09] text-white ring-1'
-                    : 'bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.05]'
+                className={`text-left p-5 sm:p-6 border-r border-b border-black/12 flex flex-col justify-between transition-colors cursor-pointer ${
+                  isSelected ? 'bg-[#0A0B0A] text-white' : 'bg-white text-[#0A0B0A] hover:bg-neutral-50'
                 }`}
               >
-                {/* Active Top Accent Line */}
-                <div
-                  style={{
-                    backgroundColor: isSelected ? partner.accent : undefined
-                  }}
-                  className={`absolute top-0 left-0 right-0 h-[2px] transition-all duration-300 ${
-                    isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-40 group-hover:bg-white/40'
-                  }`}
-                />
-
                 <div>
-                  {/* Top Header: Logo + Layer Tag */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div
-                      style={{
-                        borderColor: isSelected ? `${partner.accent}50` : undefined,
-                        color: isSelected ? partner.accent : undefined
-                      }}
-                      className={`p-3 rounded-xl border transition-all duration-300 ${
-                        isSelected
-                          ? 'bg-white/[0.08]'
-                          : 'bg-white/[0.03] border-white/10 text-gray-300 group-hover:text-white group-hover:border-white/20'
-                      }`}
-                    >
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className={isSelected ? 'text-[#22E55A]' : 'text-[#0A0B0A]'}>
                       <LogoComponent className="w-7 h-7" />
                     </div>
-
                     <span
-                      style={{
-                        color: isSelected ? partner.accent : undefined,
-                        borderColor: isSelected ? `${partner.accent}40` : undefined,
-                        backgroundColor: isSelected ? `${partner.accent}15` : undefined
-                      }}
-                      className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-gray-400 border border-white/5 transition-colors"
+                      className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border ${
+                        isSelected
+                          ? 'border-white/25 text-neutral-300'
+                          : 'border-black/10 text-neutral-500'
+                      }`}
                     >
                       {partner.tag}
                     </span>
                   </div>
 
-                  {/* Brand & Category */}
-                  <h4 className="text-lg font-medium text-white mb-0.5 group-hover:text-emerald-300 transition-colors">
+                  <h3 className={`text-base font-medium ${isSelected ? 'text-white' : 'text-[#0A0B0A]'}`}>
                     {partner.name}
-                  </h4>
-                  <p className="text-xs text-emerald-400/90 font-mono mb-3">
+                  </h3>
+                  <div
+                    className={`text-xs font-mono mt-0.5 mb-2.5 ${
+                      isSelected ? 'text-[#22E55A]' : 'text-neutral-500'
+                    }`}
+                  >
                     {partner.category}
-                  </p>
-
-                  {/* Architectural Description */}
-                  <p className="text-xs text-gray-400 leading-relaxed font-light group-hover:text-gray-300 transition-colors">
+                  </div>
+                  <p className={`text-xs leading-relaxed ${isSelected ? 'text-neutral-300' : 'text-neutral-600'}`}>
                     {partner.description}
                   </p>
                 </div>
 
-                {/* Bottom Metric & Live SLA */}
-                <div className="mt-6 pt-3.5 border-t border-white/5 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-1.5 font-mono text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>{partner.stats}</span>
-                  </div>
-
-                  <span className="text-[11px] font-mono text-gray-500 group-hover:text-gray-300 transition-colors">
+                <div
+                  className={`mt-5 pt-3 border-t flex items-center justify-between text-[11px] font-mono ${
+                    isSelected ? 'border-white/15' : 'border-black/10'
+                  }`}
+                >
+                  <span className={isSelected ? 'text-[#22E55A] font-semibold' : 'text-[#0A0B0A] font-medium'}>
+                    {partner.stats}
+                  </span>
+                  <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500'}>
                     {partner.latency}
                   </span>
                 </div>
-              </div>
+              </button>
             );
           })}
+
+          {selectedLayer === 'all' && (
+            <div className="sm:col-span-2 p-6 sm:p-8 border-r border-b border-black/12 bg-[#0A0B0A] text-white flex flex-col justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-[#22E55A] text-[#0A0B0A] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-base sm:text-lg font-medium text-white">
+                    Direct Engine & Cloud Deployment
+                  </h4>
+                  <p className="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed max-w-lg">
+                    Built on browser-streamed GPU nodes, zero client software installs, and dedicated project isolation across sales lounges and overseas buyer devices.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span className="px-3 py-1 rounded bg-white/10 text-white">Unreal 5.4+</span>
+                <span className="px-3 py-1 rounded bg-[#22E55A] text-[#0A0B0A] font-semibold">RTX Cloud</span>
+                <span className="px-3 py-1 rounded bg-white/10 text-white">Cesium OGC</span>
+              </div>
+            </div>
+          )}
         </div>
       )}
-
-      {/* Real-Time Telemetry Ticker Ribbon */}
-      <div className="mt-5 border-y border-white/5 bg-[#08080a]/80 py-2 overflow-hidden relative">
-        <div className="flex items-center gap-8 whitespace-nowrap animate-marquee text-[11px] font-mono text-gray-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-emerald-400 font-bold uppercase">LIVE ECOSYSTEM PIPELINE:</span>
-          </div>
-          <span>UNREAL ENGINE 5.4.4 [60 FPS LOCKED • NANITE ACTIVE]</span>
-          <span className="text-white/20">/</span>
-          <span>NVIDIA RTX CLOUD [DLSS 3.5 AI RAY RECONSTRUCTION • 34MS]</span>
-          <span className="text-white/20">/</span>
-          <span>CESIUM 3D TILES [OGC TERRAIN STREAM • 1.4 GB/S]</span>
-          <span className="text-white/20">/</span>
-          <span>AWS CLOUDFRONT [90+ METRO POPS • 99.99% SLA]</span>
-          <span className="text-white/20">/</span>
-          <span>GOOGLE 3D TILES [2,500+ CITIES PHOTOGRAMMETRY]</span>
-          <span className="text-white/20">/</span>
-          <span>APPLE VISION PRO [4K PER EYE • 12MS PHOTON-TO-MOTION]</span>
-          <span className="text-white/20">/</span>
-          <span>META QUEST 3 [ZERO-INSTALL BROWSER WEBXR • 90HZ]</span>
-          <span className="text-white/20">/</span>
-          <span>ELEVENLABS [29+ LANGUAGES MULTILINGUAL ARCHITECTURAL VOICE]</span>
-        </div>
-      </div>
     </div>
   );
 };

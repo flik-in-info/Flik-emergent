@@ -97,15 +97,15 @@ export default function AdminAuthModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div
-        className="relative w-full max-w-sm p-6 sm:p-8 rounded-2xl bg-[#0f0f11] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] text-white"
+        className="relative w-full max-w-sm p-6 sm:p-8 rounded-2xl bg-white border border-black/15 shadow-2xl text-[#0A0B0A]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-gray-500 hover:text-white transition-colors"
+          className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-[#0A0B0A] transition-colors"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -115,16 +115,16 @@ export default function AdminAuthModal({ isOpen, onClose }) {
         <div
           className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 mx-auto transition-colors ${
             lockout.isLocked
-              ? 'bg-rose-500/10 border border-rose-500/20 text-rose-400'
-              : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+              ? 'bg-rose-50 border border-rose-200 text-rose-600'
+              : 'bg-[#22E55A]/15 border border-[#22E55A]/40 text-[#18A844]'
           }`}
         >
           {lockout.isLocked ? <ShieldAlert className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
         </div>
 
         <div className="text-center mb-6">
-          <h3 className="text-lg font-medium text-white tracking-tight">Admin Gateway</h3>
-          <p className="text-xs text-gray-400 mt-1">
+          <h3 className="text-lg font-medium text-[#0A0B0A] tracking-tight">Admin Gateway</h3>
+          <p className="text-xs text-neutral-600 mt-1">
             {lockout.isLocked
               ? 'Brute-force protection activated. Gateway temporarily locked.'
               : 'Enter cryptographically authenticated passcode to access telemetry.'}
@@ -151,12 +151,12 @@ export default function AdminAuthModal({ isOpen, onClose }) {
                   if (errorMsg) setErrorMsg('');
                 }}
                 placeholder={lockout.isLocked ? 'Locked' : 'Passcode'}
-                className={`w-full px-4 py-3 text-center text-xl tracking-[0.5em] font-mono rounded-xl bg-white/[0.04] border text-white placeholder:text-gray-600 focus:outline-none transition-all ${
+                className={`w-full px-4 py-3 text-center text-xl tracking-[0.5em] font-mono rounded-xl border text-[#0A0B0A] placeholder:text-neutral-400 focus:outline-none transition-colors ${
                   lockout.isLocked
-                    ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 cursor-not-allowed opacity-60'
+                    ? 'border-rose-300 bg-rose-50 text-rose-700 cursor-not-allowed opacity-75'
                     : errorMsg
-                    ? 'border-rose-500/80 bg-rose-500/5 focus:border-rose-500'
-                    : 'border-white/10 focus:border-emerald-500/50 focus:bg-white/[0.06]'
+                    ? 'border-rose-400 bg-rose-50 focus:border-rose-500'
+                    : 'bg-neutral-50 border-black/15 focus:border-[#18A844] focus:bg-white'
                 }`}
               />
             </div>
@@ -164,10 +164,10 @@ export default function AdminAuthModal({ isOpen, onClose }) {
             {errorMsg && (
               <div
                 className={`flex items-center justify-center gap-1.5 text-xs mt-2 font-mono text-center px-2 ${
-                  lockout.isLocked ? 'text-rose-400 font-semibold' : 'text-rose-400'
+                  lockout.isLocked ? 'text-rose-600 font-semibold' : 'text-rose-600'
                 }`}
               >
-                {lockout.isLocked ? <Clock className="w-3.5 h-3.5 flex-shrink-0 animate-pulse" /> : <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />}
+                {lockout.isLocked ? <Clock className="w-3.5 h-3.5 flex-shrink-0" /> : <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />}
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -176,10 +176,10 @@ export default function AdminAuthModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={lockout.isLocked || isSubmitting}
-            className={`w-full py-3 rounded-xl font-medium text-sm transition-all duration-200 flex items-center justify-center gap-2 ${
+            className={`w-full min-h-[44px] py-3 rounded-xl font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 ${
               lockout.isLocked || isSubmitting
-                ? 'bg-white/10 text-gray-500 cursor-not-allowed opacity-50'
-                : 'bg-emerald-500 hover:bg-emerald-400 text-black shadow-lg shadow-emerald-500/20 hover:scale-[1.01] active:scale-[0.99]'
+                ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed'
+                : 'bg-[#22E55A] hover:bg-[#1FD452] text-[#0A0B0A]'
             }`}
           >
             {isSubmitting ? (
@@ -201,9 +201,9 @@ export default function AdminAuthModal({ isOpen, onClose }) {
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-white/5 text-center">
-          <span className="text-[10px] font-mono text-gray-600 tracking-wider uppercase">
-            Flik Enterprise Cryptographic Shield • 256-Bit
+        <div className="mt-6 pt-4 border-t border-black/10 text-center">
+          <span className="text-[10px] font-mono text-neutral-500 tracking-wider uppercase">
+            Flik Enterprise Cryptographic Shield — 256-Bit
           </span>
         </div>
       </div>

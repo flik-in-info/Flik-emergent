@@ -1,141 +1,139 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from './ui/button';
-import { Play, ArrowRight, Radio } from 'lucide-react';
-import { heroData, images } from '../data/mock';
+import { heroData } from '../data/mock';
 import { useDemoDialog } from '../context/DemoDialogContext';
 import { telemetry } from '../utils/telemetry';
 
 const HeroSection = () => {
   const { open: openDemoDialog } = useDemoDialog();
+  const [selectedSceneId, setSelectedSceneId] = useState(heroData.scenes[1].id);
+
+  const activeScene =
+    heroData.scenes.find((s) => s.id === selectedSceneId) || heroData.scenes[0];
 
   return (
-    <section id="hero" className="relative min-h-[min(100svh,680px)] sm:min-h-[640px] lg:min-h-[720px] flex items-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0">
-        <img
-          src={images.hero}
-          alt="Flik Explorer — Real-Time 3D Architectural Visualization & Sample Flat Replacement"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0b] via-[#0a0a0b]/90 to-[#0a0a0b]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-transparent to-[#0a0a0b]/50" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-10 sm:pb-16">
-        <div className="max-w-3xl">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-mono font-medium tracking-wider mb-4 sm:mb-5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{heroData.badge || 'ENTERPRISE PROPTECH PLATFORM'}</span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-[2rem] leading-[1.08] sm:text-5xl lg:text-6xl xl:text-7xl font-light text-white sm:leading-tight mb-4 sm:mb-6">
-            {heroData.headline.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
-
-          {/* Subheadline */}
-          <p className="text-sm sm:text-lg lg:text-xl text-gray-300 sm:text-gray-400 leading-relaxed mb-6 sm:mb-9 max-w-2xl font-light">
-            {heroData.subheadline}
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <Button
-              data-testid="hero-primary-cta"
-              size="lg"
-              onClick={() => {
-                telemetry.ctaClick(heroData.primaryCta, 'hero_primary');
-                openDemoDialog('hero');
-              }}
-              className="w-full sm:w-auto min-h-[48px] bg-emerald-500 hover:bg-emerald-400 text-white font-medium px-8 py-3.5 sm:py-6 text-sm sm:text-base transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/20 active:scale-98 group flex items-center justify-center"
-            >
-              <span>{heroData.primaryCta}</span>
-              <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
-            <Button
-              data-testid="hero-secondary-cta"
-              size="lg"
-              variant="outline"
-              onClick={() => {
-                telemetry.ctaClick(heroData.secondaryCta, 'hero_secondary');
-                openDemoDialog('hero_demo');
-              }}
-              className="w-full sm:w-auto min-h-[48px] border-white/25 text-white hover:bg-white/10 font-medium px-8 py-3.5 sm:py-6 text-sm sm:text-base transition-all duration-300 active:scale-98 group flex items-center justify-center"
-            >
-              <Play className="mr-2 w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-              <span>{heroData.secondaryCta}</span>
-            </Button>
-          </div>
-
-          {/* Mobile Live Inventory Card (In normal flow, zero overlap) */}
-          <div className="mt-6 lg:hidden">
-            <div className="bg-[#0a0a0b]/85 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-xl">
-              <div className="flex items-center gap-2 mb-2.5">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-emerald-400 text-xs font-mono font-medium uppercase tracking-wider">
-                  {heroData.floatingStats.label}
+    <section id="hero" className="bg-white pt-24 sm:pt-32 pb-12 sm:pb-16 border-b border-black/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Asymmetric Architectural Opening */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 sm:mb-10">
+          <div className="lg:col-span-7">
+            <h1 className="text-[2.2rem] sm:text-5xl lg:text-[3.85rem] font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04]">
+              {heroData.headline.map((line) => (
+                <span key={line} className="block">
+                  {line}
                 </span>
-              </div>
-              <div className="flex items-center justify-between text-white">
-                <div>
-                  <span className="text-xl font-light">{heroData.floatingStats.units}</span>
-                  <span className="text-gray-500 text-xs ml-1">units</span>
-                </div>
-                <div className="w-px h-6 bg-white/10" />
-                <div>
-                  <span className="text-xl font-light">{heroData.floatingStats.towers}</span>
-                  <span className="text-gray-500 text-xs ml-1">towers</span>
-                </div>
-                <div className="w-px h-6 bg-white/10" />
-                <div className="flex items-center gap-1.5">
-                  <Radio className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-xs text-gray-400 font-mono">{heroData.floatingStats.sync}</span>
-                </div>
-              </div>
+              ))}
+            </h1>
+          </div>
+
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-5">
+              {heroData.subheadline}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                data-testid="hero-primary-cta"
+                onClick={() => {
+                  telemetry.ctaClick(heroData.primaryCta, 'hero_primary');
+                  openDemoDialog('hero');
+                }}
+                className="w-full sm:w-auto min-h-[48px] bg-[#22E55A] hover:bg-[#1FD452] text-[#0A0B0A] font-semibold px-6 rounded-lg text-sm transition-colors cursor-pointer"
+              >
+                {heroData.primaryCta}
+              </Button>
+              <a
+                href="#experience"
+                data-testid="hero-secondary-cta"
+                onClick={() => telemetry.ctaClick(heroData.secondaryCta, 'hero_secondary')}
+                className="w-full sm:w-auto min-h-[48px] px-6 rounded-lg border border-black/20 hover:border-black bg-white text-[#0A0B0A] font-medium text-sm inline-flex items-center justify-center transition-colors"
+              >
+                {heroData.secondaryCta}
+              </a>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Desktop Floating UI Element */}
-      <div className="hidden lg:block absolute bottom-10 right-12 z-10">
-        <div className="bg-[#0a0a0b]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl">
-          <div className="flex items-center gap-2.5 mb-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-emerald-400 text-xs font-medium">{heroData.floatingStats.label}</span>
+        {/* Full-Width Interactive Floor & Daylight Gallery */}
+        <div className="rounded-2xl overflow-hidden border border-black/10 bg-[#0A0B0A] shadow-[0_24px_65px_-28px_rgba(0,0,0,0.22)]">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:h-[470px] w-full overflow-hidden">
+            <img
+              key={activeScene.src}
+              src={activeScene.src}
+              alt={`${activeScene.label} - ${activeScene.altitude}`}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
+
+            {/* Clean Architectural Elevation Overlay */}
+            <div className="absolute top-3 left-3 sm:top-5 sm:left-5 flex flex-wrap items-center gap-2 pointer-events-none">
+              <span className="px-3 py-1.5 rounded-md bg-white text-[#0A0B0A] text-[11px] font-mono font-medium">
+                {activeScene.altitude}
+              </span>
+              <span className="px-3 py-1.5 rounded-md bg-black/75 text-white text-[11px] font-mono backdrop-blur-sm">
+                {activeScene.timing}
+              </span>
+            </div>
+
+            <div className="hidden sm:block absolute bottom-4 left-5 right-5 pointer-events-none">
+              <p className="text-white/90 text-sm max-w-2xl">{activeScene.caption}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-5 text-white">
-            <div>
-              <span className="text-xl font-light">{heroData.floatingStats.units}</span>
-              <span className="text-gray-500 text-xs ml-1">units</span>
-            </div>
-            <div className="w-px h-7 bg-white/10" />
-            <div>
-              <span className="text-xl font-light">{heroData.floatingStats.towers}</span>
-              <span className="text-gray-500 text-xs ml-1">towers</span>
-            </div>
-            <div className="w-px h-7 bg-white/10" />
-            <div className="flex items-center gap-1.5">
-              <Radio className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-xs text-gray-400">{heroData.floatingStats.sync}</span>
-            </div>
+
+          {/* Interactive Angle & Elevation Switcher Strip */}
+          <div className="bg-white border-t border-black/10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-black/10">
+            {heroData.scenes.map((scene) => {
+              const isSelected = scene.id === selectedSceneId;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedSceneId(scene.id);
+                    telemetry.ctaClick(`hero_scene_${scene.id}`, 'hero_gallery');
+                  }}
+                  className={`text-left px-4 py-3.5 min-h-[58px] transition-colors cursor-pointer flex flex-col justify-between ${
+                    isSelected
+                      ? 'bg-[#0A0B0A] text-white'
+                      : 'bg-white hover:bg-neutral-50 text-[#0A0B0A]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 w-full">
+                    <span className="text-xs sm:text-sm font-medium">{scene.label}</span>
+                    <span
+                      className={`w-2 h-2 rounded-sm shrink-0 ${
+                        isSelected ? 'bg-[#22E55A]' : 'bg-neutral-300'
+                      }`}
+                    />
+                  </div>
+                  <span
+                    className={`text-[11px] font-mono mt-1 ${
+                      isSelected ? 'text-[#22E55A]' : 'text-neutral-500'
+                    }`}
+                  >
+                    {scene.altitude}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1.5">
-        <span className="text-gray-500 text-[10px] uppercase tracking-widest">Scroll</span>
-        <div className="w-px h-6 bg-gradient-to-b from-white/40 to-transparent" />
+        {/* Open Verified Facts Strip (No Card Boxes / No Fabricated Metrics) */}
+        <div className="mt-8 sm:mt-10 pt-7 border-t border-black/10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {heroData.proofStrip.map((item) => (
+            <div key={item.value}>
+              <div className="text-xl sm:text-2xl font-medium text-[#0A0B0A] tracking-tight font-display">
+                {item.value}
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-snug">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

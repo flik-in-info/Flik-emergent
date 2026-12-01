@@ -13,31 +13,27 @@ const ContactChannel = ({ href, icon: Icon, label, sublabel, testId, target, onC
     data-telemetry-loc={telemetryLoc}
     onClick={onClick}
     {...(target ? { target, rel: 'noopener noreferrer' } : {})}
-    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all duration-300 group"
+    className="flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-white border border-black/10 hover:border-black transition-colors group min-h-[58px]"
   >
-    <span className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-emerald-500/40 group-hover:bg-emerald-500/10 transition-all duration-300">
-      <Icon className="w-4 h-4 text-white group-hover:text-emerald-400 transition-colors duration-300" />
+    <span className="w-10 h-10 rounded-lg bg-[#0A0B0A] text-[#22E55A] flex items-center justify-center shrink-0">
+      <Icon className="w-4 h-4" />
     </span>
-    <span className="flex flex-col">
-      <span className="text-xs uppercase tracking-wider text-gray-500 group-hover:text-emerald-400 transition-colors duration-300">
+    <span className="flex flex-col min-w-0">
+      <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">
         {label}
       </span>
-      <span className="text-sm text-white">{sublabel}</span>
+      <span className="text-sm font-medium text-[#0A0B0A] truncate">{sublabel}</span>
     </span>
   </a>
 );
 
 const ContactIntro = ({ email }) => (
-  <div className="lg:col-span-2">
-    <span className="text-emerald-400 text-sm font-medium uppercase tracking-widest">
-      Contact
-    </span>
-    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight mt-6 mb-6">
-      <span className="block">Tell us about</span>
-      <span className="block">your project.</span>
+  <div className="lg:col-span-5">
+    <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] mb-4">
+      Bring your upcoming tower launch into interactive 3D.
     </h2>
-    <p className="text-gray-400 leading-relaxed mb-8">
-      Share a few details and we'll prepare a tailored response. Replies in one business day.
+    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-7">
+      Share your project timeline, CAD status, or sales gallery schedule. Our founding engineering team replies within one business day.
     </p>
 
     <div className="flex flex-col gap-3">
@@ -52,16 +48,16 @@ const ContactIntro = ({ email }) => (
       <ContactChannel
         href={`tel:+${contactData.phoneRaw}`}
         icon={Phone}
-        label="Call"
+        label="Phone"
         sublabel={contactData.phone}
-        testId="contact-call-link"
+        testId="contact-phone-link"
         onClick={() => telemetry.contactDirectClick('phone', contactData.phone)}
       />
       <ContactChannel
         href={buildWhatsAppLink()}
         icon={MessageCircle}
         label="WhatsApp"
-        sublabel={`Chat with us · ${contactData.phone}`}
+        sublabel={`Chat directly (${contactData.phone})`}
         testId="contact-whatsapp-link"
         target="_blank"
         telemetryLoc="contact_intro"

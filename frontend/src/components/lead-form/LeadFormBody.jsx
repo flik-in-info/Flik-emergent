@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2, ArrowRight } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import {
   DialogHeader,
   DialogTitle,
@@ -21,11 +21,11 @@ const LEAD_FIELDS = [
 const LeadFormBody = ({ form, onFieldChange, onSubmit, onCancel, submitting }) => (
   <form onSubmit={onSubmit} data-testid="lead-form">
     <DialogHeader>
-      <DialogTitle className="text-2xl font-light tracking-tight">
+      <DialogTitle className="text-2xl font-display font-medium tracking-tight text-[#0A0B0A]">
         Request a private demo
       </DialogTitle>
-      <DialogDescription className="text-gray-400">
-        Tell us about your project. We'll prepare a tailored walkthrough of Flik Explore.
+      <DialogDescription className="text-neutral-600">
+        Tell us about your project. We'll prepare a tailored walkthrough of Flik Explorer.
       </DialogDescription>
     </DialogHeader>
 
@@ -61,7 +61,7 @@ const LeadFormBody = ({ form, onFieldChange, onSubmit, onCancel, submitting }) =
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="lead-message" className="text-gray-300 text-xs uppercase tracking-wider">
+        <Label htmlFor="lead-message" className="text-[#0A0B0A] text-xs font-mono uppercase tracking-[0.14em]">
           What would you like to see?
         </Label>
         <Textarea
@@ -69,9 +69,9 @@ const LeadFormBody = ({ form, onFieldChange, onSubmit, onCancel, submitting }) =
           data-testid="lead-form-message"
           value={form.message}
           onChange={onFieldChange('message')}
-          placeholder="Towers, units, integrations, timelines…"
+          placeholder="Towers, units, integrations, timelines..."
           rows={3}
-          className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus-visible:ring-emerald-500/40 resize-none"
+          className="text-base md:text-sm bg-white border-black/15 text-[#0A0B0A] placeholder:text-neutral-400 focus-visible:ring-[#22E55A] resize-none"
         />
       </div>
 
@@ -88,13 +88,13 @@ const LeadFormBody = ({ form, onFieldChange, onSubmit, onCancel, submitting }) =
       />
     </div>
 
-    <DialogFooter className="gap-2.5 sm:gap-0 flex-col-reverse sm:flex-row">
+    <DialogFooter className="gap-2.5 sm:gap-2 flex-col-reverse sm:flex-row">
       <Button
         type="button"
         variant="ghost"
         data-testid="lead-form-cancel"
         onClick={onCancel}
-        className="min-h-[44px] sm:min-h-0 text-gray-400 hover:text-white hover:bg-white/5"
+        className="min-h-[44px] sm:min-h-[40px] rounded-full text-neutral-600 hover:text-[#0A0B0A] hover:bg-neutral-100"
       >
         Cancel
       </Button>
@@ -102,18 +102,15 @@ const LeadFormBody = ({ form, onFieldChange, onSubmit, onCancel, submitting }) =
         type="submit"
         data-testid="lead-form-submit"
         disabled={submitting}
-        className="min-h-[46px] sm:min-h-0 bg-emerald-500 hover:bg-emerald-400 text-white font-medium group justify-center"
+        className="min-h-[46px] sm:min-h-[40px] px-6 rounded-full bg-[#22E55A] hover:bg-[#1FD452] text-[#0A0B0A] font-semibold justify-center"
       >
         {submitting ? (
           <>
             <Loader2 className="mr-2 w-4 h-4 animate-spin" />
-            Sending…
+            Sending...
           </>
         ) : (
-          <>
-            Request demo
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </>
+          'Request demo'
         )}
       </Button>
     </DialogFooter>

@@ -35,7 +35,6 @@ const ElevenLabsIcon = () => (
   </svg>
 );
 
-
 const STARTUP_PROGRAMS = [
   {
     id: 'nvidia',
@@ -44,15 +43,7 @@ const STARTUP_PROGRAMS = [
     category: 'Spatial GPU',
     Icon: NvidiaIcon,
     href: 'https://www.nvidia.com/en-us/startups/',
-    borderColor: 'hover:border-[#76B900]/50 hover:shadow-[0_0_40px_rgba(118,185,0,0.2)]',
-    glowColor: 'bg-[#76B900]/10 group-hover:bg-[#76B900]/25',
-    iconBorder: 'group-hover:border-[#76B900]/40 group-hover:bg-[#76B900]/10',
-    titleHover: 'group-hover:text-emerald-300',
-    tagColor: 'text-emerald-400 border-emerald-500/20',
-    subnameColor: 'text-emerald-400/90',
-    metric: 'DLSS 3.5 & RTX',
-    metricColor: 'text-emerald-400',
-    description: 'Accelerated GPU compute, neural radiance caching, DLSS 3.5 AI reconstruction, and real-time RTX cloud rendering.',
+    description: 'Accelerated GPU compute and RTX cloud streaming infrastructure.',
   },
   {
     id: 'aws',
@@ -61,15 +52,7 @@ const STARTUP_PROGRAMS = [
     category: 'Cloud Edge',
     Icon: AwsIcon,
     href: 'https://aws.amazon.com/startups/',
-    borderColor: 'hover:border-[#FF9900]/50 hover:shadow-[0_0_40px_rgba(255,153,0,0.2)]',
-    glowColor: 'bg-[#FF9900]/10 group-hover:bg-[#FF9900]/25',
-    iconBorder: 'group-hover:border-[#FF9900]/40 group-hover:bg-[#FF9900]/10',
-    titleHover: 'group-hover:text-amber-300',
-    tagColor: 'text-amber-400 border-amber-500/20',
-    subnameColor: 'text-amber-400/90',
-    metric: 'AWS CLOUDFRONT',
-    metricColor: 'text-amber-400',
-    description: 'Amazon CloudFront global edge delivery, multi-region low latency streaming, and 99.9% uptime enterprise cloud infrastructure.',
+    description: 'Amazon CloudFront edge delivery and scalable multi-region cloud hosting.',
   },
   {
     id: 'claude',
@@ -78,57 +61,23 @@ const STARTUP_PROGRAMS = [
     category: 'Frontier AI',
     Icon: ClaudeIcon,
     href: 'https://www.anthropic.com/',
-    borderColor: 'hover:border-[#D97757]/50 hover:shadow-[0_0_40px_rgba(217,119,87,0.2)]',
-    glowColor: 'bg-[#D97757]/10 group-hover:bg-[#D97757]/25',
-    iconBorder: 'group-hover:border-[#D97757]/40 group-hover:bg-[#D97757]/10',
-    titleHover: 'group-hover:text-[#e5947a]',
-    tagColor: 'text-[#D97757] border-[#D97757]/30',
-    subnameColor: 'text-[#D97757]',
-    metric: 'CLAUDE 3.7 SONNET',
-    metricColor: 'text-[#D97757]',
-    description: 'Anthropic frontier reasoning models, automated floorplan intelligence, dynamic multi-property synthesis, and conversational buyer context.',
+    description: 'Anthropic AI program supporting intelligent architectural workflows.',
   },
   {
     id: 'elevenlabs',
     name: 'ElevenLabs Grants',
-    subname: 'Startup Grants Recipient',
+    subname: 'Grant Recipient',
     category: 'Voice AI',
     Icon: ElevenLabsIcon,
     href: 'https://elevenlabs.io/startups',
-    borderColor: 'hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.2)]',
-    glowColor: 'bg-purple-500/10 group-hover:bg-purple-500/25',
-    iconBorder: 'group-hover:border-purple-400/40 group-hover:bg-purple-500/10',
-    titleHover: 'group-hover:text-purple-300',
-    tagColor: 'text-purple-400 border-purple-500/20',
-    subnameColor: 'text-purple-400/90',
-    metric: '29+ LANGUAGES',
-    metricColor: 'text-purple-400',
-    description: 'Ultra-low latency multilingual AI architectural narration, dynamically guiding buyers through unit floorplans across 29+ languages.',
+    description: 'Multilingual narration technology across 29+ international buyer languages.',
   },
 ];
 
-const SocialIcons = () => (
-  <div className="flex items-center gap-3 mt-8" data-testid="footer-socials">
-    {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => (
-      <a
-        key={id}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-testid={`footer-social-${id}`}
-        aria-label={label}
-        className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all duration-300"
-      >
-        <Icon className="w-4 h-4" />
-      </a>
-    ))}
-  </div>
-);
-
 const FooterLinkColumn = ({ title, links }) => (
   <>
-    <h4 className="text-white font-medium mb-3 sm:mb-6">{title}</h4>
-    <ul className="space-y-1 sm:space-y-3">
+    <h4 className="text-[#0A0B0A] font-medium text-sm mb-3 sm:mb-4">{title}</h4>
+    <ul className="space-y-1 sm:space-y-2.5">
       {links.map((link) => {
         const isInternal = link.href.startsWith('/');
         return (
@@ -136,14 +85,14 @@ const FooterLinkColumn = ({ title, links }) => (
             {isInternal ? (
               <Link
                 to={link.href}
-                className="inline-flex items-center min-h-[36px] sm:min-h-0 text-gray-400 sm:text-gray-500 hover:text-white transition-colors duration-300 text-sm"
+                className="inline-flex items-center min-h-[36px] sm:min-h-0 text-neutral-600 hover:text-[#0A0B0A] transition-colors text-sm"
               >
                 {link.label}
               </Link>
             ) : (
               <a
                 href={link.href}
-                className="inline-flex items-center min-h-[36px] sm:min-h-0 text-gray-400 sm:text-gray-500 hover:text-white transition-colors duration-300 text-sm"
+                className="inline-flex items-center min-h-[36px] sm:min-h-0 text-neutral-600 hover:text-[#0A0B0A] transition-colors text-sm"
               >
                 {link.label}
               </a>
@@ -153,42 +102,6 @@ const FooterLinkColumn = ({ title, links }) => (
       })}
     </ul>
   </>
-);
-
-const FooterBrand = () => (
-  <div className="lg:col-span-2">
-    <Link to="/" className="flex items-center mb-6">
-      <img 
-        src={images.logo} 
-        alt="Flik Explorer - Real-Time 3D Digital Twin Platform" 
-        loading="lazy"
-        decoding="async"
-        className="h-10 w-auto" 
-      />
-    </Link>
-    <p className="text-gray-500 leading-relaxed max-w-sm">{footerData.tagline}</p>
-
-    <div className="mt-4 space-y-1 text-sm">
-      <a
-        href={`mailto:${contactData.email}`}
-        data-testid="footer-email"
-        className="block text-gray-400 hover:text-white transition-colors duration-300"
-      >
-        {contactData.email}
-      </a>
-      <a
-        href={`tel:+${contactData.phoneRaw}`}
-        data-testid="footer-phone"
-        className="block text-gray-400 hover:text-white transition-colors duration-300"
-      >
-        {contactData.phone}
-      </a>
-    </div>
-
-    <SocialIcons />
-
-    <p className="text-gray-600 text-xs mt-4">{footerData.copyright}</p>
-  </div>
 );
 
 const Footer = () => {
@@ -205,136 +118,136 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#070708] border-t border-white/5">
-      {/* Global Startup Accelerator & Grant Programs */}
-      <div className="bg-white/[0.01]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 sm:py-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono tracking-wider uppercase mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Global Accelerator & Frontier Ecosystem
-              </div>
-              <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight">
-                Backed by Global Technology Giants
-              </h3>
-            </div>
-            <p className="text-xs text-gray-400 max-w-md leading-relaxed font-light">
-              Flik Explorer is officially accelerated and backed by the world's premier spatial computing, cloud infrastructure, and frontier AI startup ecosystems.
-            </p>
+    <footer className="bg-white border-t border-black/10">
+      {/* Ecosystem Programs Strip on White */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 border-b border-black/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+          <div>
+            <h3 className="text-lg sm:text-2xl font-medium text-[#0A0B0A] tracking-tight">
+              Supported by global AI and cloud startup programs.
+            </h3>
           </div>
+          <p className="text-xs sm:text-sm text-neutral-600 max-w-md">
+            Backed by NVIDIA Inception, AWS Activate, Claude Startups, and ElevenLabs Startup Grants.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {STARTUP_PROGRAMS.map(({ id, name, subname, category, Icon, href, borderColor, glowColor, iconBorder, titleHover, tagColor, subnameColor, metric, metricColor, description }) => (
-              <a
-                key={id}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group relative p-5 rounded-2xl bg-[#0b0c0e] border border-white/10 ${borderColor} transition-all duration-500 flex flex-col justify-between overflow-hidden`}
-              >
-                {/* Brand Aura Glow */}
-                <div className={`absolute -top-12 -right-12 w-36 h-36 ${glowColor} rounded-full blur-2xl pointer-events-none transition-all duration-500`} />
-
-                <div>
-                  {/* Top Row: Icon + Category Badge */}
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.04] border border-white/10 ${iconBorder} flex items-center justify-center p-2.5 sm:p-3 transition-all duration-300`}>
-                      <Icon />
-                    </div>
-                    <span className={`text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-full bg-white/[0.04] border ${tagColor} font-medium`}>
-                      {category}
-                    </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          {STARTUP_PROGRAMS.map(({ id, name, subname, category, Icon, href, description }) => (
+            <a
+              key={id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-4 sm:p-5 rounded-xl bg-[#F6F7F6] border border-black/10 hover:border-black/35 hover:bg-white transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#0A0B0A] p-2.5 flex items-center justify-center shrink-0">
+                    <Icon />
                   </div>
-
-                  {/* Title & Subtitle */}
-                  <h4 className={`text-lg font-bold text-white tracking-tight ${titleHover} transition-colors`}>
-                    {name}
-                  </h4>
-                  <span className={`text-xs font-mono ${subnameColor} block mt-0.5 font-medium`}>
-                    {subname}
-                  </span>
-
-                  {/* Description */}
-                  <p className="text-xs text-gray-400 mt-2 leading-snug font-light group-hover:text-gray-300 transition-colors line-clamp-2">
-                    {description}
-                  </p>
-                </div>
-
-                {/* Bottom Verification Strip */}
-                <div className="mt-3.5 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gray-400">
-                  <span className="text-gray-300 font-medium">{metric}</span>
-                  <span className={`${metricColor} flex items-center gap-1.5 font-semibold`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${id === 'claude' ? 'bg-[#D97757]' : id === 'aws' ? 'bg-amber-400' : id === 'elevenlabs' ? 'bg-purple-400' : 'bg-emerald-400'}`}></span>
-                    VERIFIED
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-white border border-black/10 text-neutral-600">
+                    {category}
                   </span>
                 </div>
+
+                <h4 className="text-base font-medium text-[#0A0B0A]">{name}</h4>
+                <span className="text-xs font-mono text-neutral-500 block mt-0.5">{subname}</span>
+                <p className="text-xs text-neutral-600 mt-2 leading-relaxed">{description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Directory Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-6">
+          <div className="lg:col-span-2">
+            <Link to="/" className="inline-flex items-center bg-[#0A0B0A] px-2.5 py-1.5 rounded-lg mb-4">
+              <img
+                src={images.logo}
+                alt="Flik Explorer"
+                loading="lazy"
+                decoding="async"
+                className="h-7 w-auto"
+              />
+            </Link>
+            <p className="text-neutral-600 text-sm leading-relaxed max-w-sm">{footerData.tagline}</p>
+
+            <div className="mt-4 space-y-1 text-sm">
+              <a
+                href={`mailto:${contactData.email}`}
+                data-testid="footer-email"
+                className="block text-[#0A0B0A] font-medium hover:underline"
+              >
+                {contactData.email}
               </a>
-            ))}
+              <a
+                href={`tel:+${contactData.phoneRaw}`}
+                data-testid="footer-phone"
+                className="block text-neutral-600 hover:text-[#0A0B0A]"
+              >
+                {contactData.phone}
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2.5 mt-5" data-testid="footer-socials">
+              {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid={`footer-social-${id}`}
+                  aria-label={label}
+                  className="w-10 h-10 rounded-lg bg-[#F6F7F6] border border-black/10 flex items-center justify-center text-[#0A0B0A] hover:bg-[#22E55A] transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+
+            <p className="text-neutral-500 text-xs mt-5">{footerData.copyright}</p>
           </div>
 
-          {/* Pedigree Endorsement Strip */}
-          <div className="mt-5 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 font-light">
-            <p className="leading-relaxed text-center sm:text-left">
-              Flik is an official member of NVIDIA Inception, AWS Activate, and Claude Startups, and a recipient of the ElevenLabs Startup Grant.
+          <div className="grid grid-cols-2 lg:contents gap-x-6 gap-y-8">
+            <div>
+              <FooterLinkColumn title="Platform" links={footerData.platform} />
+            </div>
+            <div>
+              <FooterLinkColumn title="Company" links={footerData.company} />
+            </div>
+            <div>
+              <FooterLinkColumn title="Legal" links={footerData.legal} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Legal & Admin Line */}
+      <div className="border-t border-black/10 bg-[#F6F7F6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-3">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="text-neutral-600 text-xs sm:text-sm text-center sm:text-left">
+              {footerData.bottomBar}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 shrink-0 text-gray-600 font-mono text-[10px] uppercase tracking-wider">
-              <span>DLSS 3.5 & RTX</span>
-              <span>·</span>
-              <span>AWS CloudFront</span>
-              <span>·</span>
-              <span>Claude 3.7 Sonnet</span>
-              <span>·</span>
-              <span>ElevenLabs TTS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 5-Column Navigation Grid (Compact 2-Column Links Grid on Phones) */}
-      <div className="border-t border-white/5 bg-[#070708]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8">
-          <div className="grid lg:grid-cols-5 gap-8 lg:gap-6">
-            <FooterBrand />
-            <div className="grid grid-cols-2 lg:contents gap-x-6 gap-y-8">
-              <div>
-                <FooterLinkColumn title="Platform" links={footerData.platform} />
-              </div>
-              <div>
-                <FooterLinkColumn title="Company" links={footerData.company} />
-              </div>
-              <div>
-                <FooterLinkColumn title="Resources" links={footerData.resources.slice(0, 3)} />
-              </div>
-              <div>
-                <FooterLinkColumn title="Legal" links={footerData.legal} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Bar with Admin Gate & Legal Trademarks */}
-      <div className="border-t border-white/5 bg-[#050506]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 space-y-3">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-gray-600 text-sm text-center sm:text-left">{footerData.bottomBar}</p>
             <button
+              type="button"
               onClick={handleAdminClick}
               data-testid="footer-admin-btn"
-              className="text-gray-600 hover:text-emerald-400 text-xs font-mono transition-colors tracking-widest lowercase hover:underline opacity-80 hover:opacity-100 min-h-[36px] px-2 inline-flex items-center"
-              title="Flik Admin Access (Passcode: 2822)"
+              className="text-neutral-500 hover:text-[#0A0B0A] text-xs font-mono tracking-widest lowercase hover:underline min-h-[36px] px-2 inline-flex items-center cursor-pointer"
+              title="Flik Admin Access"
             >
               admin
             </button>
           </div>
-          <p className="text-[11px] text-gray-600 text-center sm:text-left leading-relaxed">
-            © 2026 NVIDIA, the NVIDIA logo, DLSS, NVIDIA Inception, and NVIDIA RTX are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Amazon Web Services, AWS, and AWS Activate are trademarks of Amazon.com, Inc. Anthropic and Claude are trademarks of Anthropic PBC. ElevenLabs is a trademark of ElevenLabs Inc.
+          <p className="text-[11px] text-neutral-500 text-center sm:text-left leading-relaxed">
+            NVIDIA, the NVIDIA logo, NVIDIA Inception, and NVIDIA RTX are trademarks of NVIDIA Corporation. AWS and AWS Activate are trademarks of Amazon.com, Inc. Claude is a trademark of Anthropic PBC. ElevenLabs is a trademark of ElevenLabs Inc.
           </p>
         </div>
       </div>
 
-      {/* Admin Passcode Modal */}
       <AdminAuthModal isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
     </footer>
   );
