@@ -119,42 +119,42 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-white border-t border-black/10">
-      {/* Ecosystem Programs Strip on White */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 sm:pb-16 border-b border-black/10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
-          <div>
-            <h3 className="text-lg sm:text-2xl font-medium text-[#0A0B0A] tracking-tight">
-              Supported by global AI and cloud startup programs.
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-600 max-w-md">
+    <footer className="bg-white border-t border-black/[0.08]">
+      {/* Unboxed Swiss 4-Column Startup Program Row */}
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-12 sm:pb-16 border-b border-black/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <h3 className="text-2xl sm:text-3xl font-medium text-[#0A0B0A] tracking-[-0.03em]">
+            Supported by global AI and cloud startup programs.
+          </h3>
+          <p className="text-sm text-neutral-600 max-w-md">
             Backed by NVIDIA Inception, AWS Activate, Claude Startups, and ElevenLabs Startup Grants.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="border-t border-b border-black/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/10">
           {STARTUP_PROGRAMS.map(({ id, name, subname, category, Icon, href, description }) => (
             <a
               key={id}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-4 sm:p-5 rounded-xl bg-[#F6F7F6] border border-black/10 hover:border-black/35 hover:bg-white transition-colors flex flex-col justify-between"
+              className="group py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 hover:bg-[#F7F8F7] transition-colors flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#0A0B0A] p-2.5 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#0A0B0A] p-2 flex items-center justify-center shrink-0">
                     <Icon />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-white border border-black/10 text-neutral-600">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">
                     {category}
                   </span>
                 </div>
 
-                <h4 className="text-base font-medium text-[#0A0B0A]">{name}</h4>
-                <span className="text-xs font-mono text-neutral-500 block mt-0.5">{subname}</span>
-                <p className="text-xs text-neutral-600 mt-2 leading-relaxed">{description}</p>
+                <h4 className="text-base font-medium text-[#0A0B0A] group-hover:text-[#18A844] transition-colors">
+                  {name}
+                </h4>
+                <span className="text-xs font-mono text-neutral-400 block mt-0.5">{subname}</span>
+                <p className="text-xs text-neutral-600 mt-2.5 leading-relaxed">{description}</p>
               </div>
             </a>
           ))}
@@ -162,7 +162,7 @@ const Footer = () => {
       </div>
 
       {/* Directory Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-6">
           <div className="lg:col-span-2">
             <Link to="/" className="inline-flex items-center mb-4 py-1">
@@ -221,8 +221,8 @@ const Footer = () => {
       </div>
 
       {/* Bottom Legal & Admin Line */}
-      <div className="border-t border-black/10 bg-[#F6F7F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-3">
+      <div className="border-t border-black/10 bg-[#F7F8F7]">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-6 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-neutral-600 text-xs sm:text-sm text-center sm:text-left">
               {footerData.bottomBar}

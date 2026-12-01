@@ -43,20 +43,20 @@ const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-[#F7F8F7] border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08]">
+            <h2 className="text-3xl sm:text-5xl font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04]">
               Step inside the residence in your browser.
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+            <p className="text-base text-neutral-600 mt-3 max-w-2xl">
               {activeExp.description}
             </p>
           </div>
 
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-white border border-black/10 gap-1 shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-white border border-black/10 gap-1 shrink-0">
             {EXPERIENCES.map((exp) => {
               const Icon = exp.icon;
               const active = exp.id === selectedId;
@@ -66,9 +66,9 @@ const ExperienceSection = () => {
                   type="button"
                   onClick={() => handleSelectMode(exp)}
                   data-testid={`experience-card-${exp.id}`}
-                  className={`flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#0A0B0A] text-white font-semibold shadow-sm'
+                      ? 'bg-[#0A0B0A] text-white font-semibold'
                       : 'text-neutral-600 hover:text-black'
                   }`}
                 >
@@ -80,9 +80,9 @@ const ExperienceSection = () => {
           </div>
         </div>
 
-        {/* Clean Framed Browser Stream Workstation */}
-        <div className="rounded-2xl bg-white border border-black/12 overflow-hidden shadow-[0_28px_70px_-28px_rgba(0,0,0,0.16)]">
-          <div className="px-4 sm:px-5 py-3 border-b border-black/10 bg-white flex items-center justify-between gap-3">
+        {/* Clean Minimal Browser Stream Stage */}
+        <div className="rounded-2xl sm:rounded-3xl bg-white border border-black/10 overflow-hidden shadow-[0_24px_70px_-36px_rgba(0,0,0,0.16)]">
+          <div className="px-5 sm:px-6 py-3.5 border-b border-black/10 bg-white flex items-center justify-between gap-3">
             <div className="min-w-0 flex items-center gap-3">
               <div className="min-w-0 flex items-center gap-2 text-xs font-mono text-[#0A0B0A]">
                 <Compass className="w-3.5 h-3.5 text-[#18A844] shrink-0" />
@@ -99,7 +99,7 @@ const ExperienceSection = () => {
                 telemetry.experienceInteract(activeExp.id, 'fullscreen');
                 setModalExp(activeExp);
               }}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium transition-colors cursor-pointer shrink-0"
               aria-label={`Open ${activeExp.title} fullscreen`}
             >
               <Maximize2 className="w-3.5 h-3.5" />
@@ -107,7 +107,7 @@ const ExperienceSection = () => {
             </button>
           </div>
 
-          <div className="relative w-full h-[340px] sm:h-[460px] lg:h-[520px] bg-neutral-900">
+          <div className="relative w-full h-[360px] sm:h-[520px] lg:h-[600px] bg-neutral-900">
             {!loadedMap[activeExp.id] && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-neutral-200 text-xs pointer-events-none z-10">
                 <Loader2 className="w-5 h-5 animate-spin text-[#22E55A]" />

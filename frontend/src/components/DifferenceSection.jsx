@@ -43,38 +43,38 @@ const DifferenceSection = () => {
   return (
     <section
       id="difference"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-white border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-white border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] max-w-2xl">
+            <h2 className="text-3xl sm:text-5xl font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04] max-w-2xl">
               Physical sample flats vs. Flik Explorer.
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+            <p className="text-base text-neutral-600 mt-3 max-w-2xl">
               Replace fixed concrete rooms with interactive spatial exploration engineered for Indian residential sales cycles.
             </p>
           </div>
 
           <Button
             onClick={() => {
-              telemetry.ctaClick('Request Technical Comparison Brief', 'difference_header');
+              telemetry.ctaClick('Schedule Project Walkthrough', 'difference_header');
               openDemoDialog('difference_comparison');
             }}
-            className="w-full sm:w-auto min-h-[46px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] font-medium px-6 rounded-lg text-sm transition-colors cursor-pointer shrink-0"
+            className="w-full sm:w-auto min-h-[48px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] font-medium px-7 rounded-full text-sm transition-colors cursor-pointer shrink-0"
           >
             Schedule Project Walkthrough
           </Button>
         </div>
 
-        {/* Desktop Executive 3-Column Comparison Matrix */}
-        <div className="hidden md:block rounded-2xl border border-black/12 overflow-hidden bg-white">
-          <div className="grid grid-cols-12 bg-[#F6F7F6] border-b border-black/12 text-xs font-mono uppercase tracking-[0.12em]">
-            <div className="col-span-3 px-6 py-4 text-neutral-500">Dimension</div>
-            <div className="col-span-4 px-6 py-4 border-l border-black/10 text-neutral-600">
+        {/* Desktop Unboxed Light Architectural Comparison Table */}
+        <div className="hidden md:block border-t border-b border-black/15">
+          <div className="grid grid-cols-12 border-b border-black/12 text-xs font-mono uppercase tracking-[0.12em]">
+            <div className="col-span-3 px-4 py-4 text-neutral-400">Dimension</div>
+            <div className="col-span-4 px-6 py-4 text-neutral-500">
               Physical Sample Flat
             </div>
-            <div className="col-span-5 px-6 py-4 border-l border-black/10 bg-[#0A0B0A] text-[#22E55A] font-semibold">
+            <div className="col-span-5 px-6 py-4 bg-[#F2FCF5] border-t-2 border-[#22E55A] text-[#148F37] font-semibold">
               Flik Explorer
             </div>
           </div>
@@ -82,55 +82,55 @@ const DifferenceSection = () => {
           <div className="divide-y divide-black/10">
             {COMPARISON_ROWS.map((row) => (
               <div key={row.dimension} className="grid grid-cols-12 items-stretch">
-                <div className="col-span-3 px-6 py-5 flex items-start gap-3">
-                  <span className="text-[11px] font-mono text-neutral-400 mt-0.5">{row.index}</span>
-                  <span className="text-sm font-medium text-[#0A0B0A]">{row.dimension}</span>
+                <div className="col-span-3 px-4 py-6 flex items-start gap-3">
+                  <span className="text-xs font-mono text-neutral-400 mt-0.5">{row.index}</span>
+                  <span className="text-sm sm:text-base font-medium text-[#0A0B0A]">{row.dimension}</span>
                 </div>
 
-                <div className="col-span-4 px-6 py-5 border-l border-black/10 flex items-start gap-2.5">
-                  <X className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-neutral-600 leading-relaxed">{row.sampleFlat}</p>
+                <div className="col-span-4 px-6 py-6 flex items-start gap-3">
+                  <X className="w-4 h-4 text-neutral-400 shrink-0 mt-1" />
+                  <p className="text-sm text-neutral-500 leading-relaxed">{row.sampleFlat}</p>
                 </div>
 
-                <div className="col-span-5 px-6 py-5 border-l border-black/10 bg-[#F6F7F6]/65 flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-md bg-[#22E55A]/20 text-[#18A844] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="col-span-5 px-6 py-6 bg-[#F2FCF5]/65 flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-[#22E55A]/25 text-[#148F37] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" />
                   </span>
-                  <p className="text-sm text-[#0A0B0A] leading-relaxed font-medium">{row.flik}</p>
+                  <p className="text-sm sm:text-base text-[#0A0B0A] leading-relaxed font-medium">
+                    {row.flik}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Mobile Stacked Comparison Cards */}
-        <div className="grid gap-3.5 md:hidden">
+        {/* Mobile Unboxed Comparison Stack */}
+        <div className="border-t border-b border-black/15 divide-y divide-black/10 md:hidden">
           {COMPARISON_ROWS.map((row) => (
-            <div key={row.dimension} className="rounded-xl border border-black/12 bg-white overflow-hidden">
-              <div className="px-4 py-3 bg-[#F6F7F6] border-b border-black/10 flex items-center justify-between">
-                <span className="text-sm font-medium text-[#0A0B0A]">{row.dimension}</span>
-                <span className="text-[11px] font-mono text-neutral-400">{row.index}</span>
+            <div key={row.dimension} className="py-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-base font-medium text-[#0A0B0A]">{row.dimension}</span>
+                <span className="text-xs font-mono text-neutral-400">{row.index}</span>
               </div>
-              <div className="p-4 space-y-3">
-                <div className="flex items-start gap-2.5">
-                  <X className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                  <div className="text-xs text-neutral-600 leading-relaxed">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 block mb-0.5">
-                      Physical Sample Flat
-                    </span>
-                    {row.sampleFlat}
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-black/10 flex items-start gap-2.5">
-                  <span className="w-4 h-4 rounded bg-[#22E55A]/20 text-[#18A844] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3" />
+              <div className="flex items-start gap-2.5 text-xs text-neutral-500 leading-relaxed">
+                <X className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 block mb-0.5">
+                    Physical Sample Flat
                   </span>
-                  <div className="text-xs text-[#0A0B0A] font-medium leading-relaxed">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#18A844] block mb-0.5">
-                      Flik Explorer
-                    </span>
-                    {row.flik}
-                  </div>
+                  {row.sampleFlat}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#F2FCF5] flex items-start gap-2.5 text-xs text-[#0A0B0A] font-medium leading-relaxed">
+                <span className="w-4 h-4 rounded-full bg-[#22E55A]/30 text-[#148F37] flex items-center justify-center shrink-0 mt-0.5">
+                  <Check className="w-3 h-3" />
+                </span>
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#148F37] block mb-0.5">
+                    Flik Explorer
+                  </span>
+                  {row.flik}
                 </div>
               </div>
             </div>

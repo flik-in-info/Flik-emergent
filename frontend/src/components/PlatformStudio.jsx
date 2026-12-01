@@ -120,7 +120,9 @@ const PlatformStudio = () => {
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
 
-  const current = CAPABILITIES.find((c) => c.id === activeId) || CAPABILITIES[0];
+  const currentIdx = CAPABILITIES.findIndex((c) => c.id === activeId);
+  const current = currentIdx >= 0 ? CAPABILITIES[currentIdx] : CAPABILITIES[0];
+  const displayIdx = currentIdx >= 0 ? currentIdx + 1 : 1;
 
   const handleSelect = (id) => {
     setActiveId(id);
@@ -130,143 +132,55 @@ const PlatformStudio = () => {
   return (
     <section
       id="platform"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-white border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-white border-b border-black/[0.08]"
     >
       <span id="capabilities" className="sr-only" />
       <span id="intelligence" className="sr-only" />
       <span id="teams" className="sr-only" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div>
-            <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] max-w-2xl">
-              Built to replace static brochures and convert under-construction buyers.
-            </h2>
-          </div>
-
-          {/* Mobile Horizontal Capability Selector */}
-          <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1">
-            {CAPABILITIES.map((cap, idx) => {
-              const isSelected = cap.id === activeId;
-              return (
-                <button
-                  key={cap.id}
-                  type="button"
-                  onClick={() => handleSelect(cap.id)}
-                  className={`shrink-0 min-h-[44px] px-4 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer flex items-center gap-2 ${
-                    isSelected
-                      ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
-                      : 'bg-[#F6F7F6] text-neutral-700 border-black/12'
-                  }`}
-                >
-                  <span className={`font-mono text-[10px] ${isSelected ? 'text-[#22E55A]' : 'text-neutral-400'}`}>
-                    0{idx + 1}
-                  </span>
-                  <span>{cap.tab}</span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-3xl mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04]">
+            Built to replace static brochures and convert under-construction buyers.
+          </h2>
         </div>
 
-        {/* Split Asymmetric Architectural Studio */}
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* Desktop Accordion Index / Mobile Active Detail */}
-          <div className="order-2 lg:order-1 lg:col-span-5">
-            {/* Mobile single active card (avoids repeating the tab strip above) */}
-            <div className="lg:hidden rounded-2xl bg-[#F6F7F6] border border-black/10 p-5 space-y-4">
-              <div>
-                <h3 className="text-lg font-medium text-[#0A0B0A] tracking-tight">{current.tab}</h3>
-                <p className="text-sm text-neutral-700 leading-relaxed mt-2">{current.description}</p>
-              </div>
-              <ul className="space-y-3 pt-3 border-t border-black/10">
-                {current.points.map((pt) => (
-                  <li key={pt.title}>
-                    <div className="text-xs font-semibold text-[#0A0B0A]">{pt.title}</div>
-                    <div className="text-xs text-neutral-600 mt-0.5 leading-snug">{pt.detail}</div>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                onClick={() => {
-                  telemetry.ctaClick(`Book Demo - ${current.id}`, 'platform_studio');
-                  openDemoDialog(`platform_${current.id}`);
-                }}
-                className="w-full min-h-[44px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium px-5 rounded-lg cursor-pointer transition-colors"
+        {/* Clean Unboxed Horizontal Chapter Strip */}
+        <div className="flex items-center gap-6 sm:gap-10 border-b border-black/10 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+          {CAPABILITIES.map((cap, idx) => {
+            const isSelected = cap.id === activeId;
+            return (
+              <button
+                key={cap.id}
+                type="button"
+                onClick={() => handleSelect(cap.id)}
+                className={`shrink-0 pb-4 pt-2 min-h-[48px] text-left relative transition-colors cursor-pointer flex items-center gap-2.5 ${
+                  isSelected ? 'text-[#0A0B0A]' : 'text-neutral-400 hover:text-[#0A0B0A]'
+                }`}
               >
-                Schedule Project Walkthrough
-              </Button>
-            </div>
+                <span
+                  className={`text-xs font-mono ${
+                    isSelected ? 'text-[#18A844] font-semibold' : 'text-neutral-400'
+                  }`}
+                >
+                  0{idx + 1}
+                </span>
+                <span className="text-sm sm:text-base font-medium tracking-tight">
+                  {cap.tab}
+                </span>
+                {isSelected && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0A0B0A]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Desktop Numbered Hairline Accordion */}
-            <div className="hidden lg:block border-t border-b border-black/15 divide-y divide-black/10">
-              {CAPABILITIES.map((cap, idx) => {
-                const isSelected = cap.id === activeId;
-                return (
-                  <div
-                    key={cap.id}
-                    className={`transition-colors ${isSelected ? 'bg-[#F6F7F6] px-5 py-5' : 'py-4 px-2 hover:bg-[#F6F7F6]/60'}`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleSelect(cap.id)}
-                      className="w-full text-left flex items-center justify-between gap-3 min-h-[36px] cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span
-                          className={`text-xs font-mono ${
-                            isSelected ? 'text-[#18A844] font-semibold' : 'text-neutral-400'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span
-                          className={`text-lg font-medium tracking-tight ${
-                            isSelected ? 'text-[#0A0B0A]' : 'text-neutral-600'
-                          }`}
-                        >
-                          {cap.tab}
-                        </span>
-                      </span>
-                    </button>
-
-                    {isSelected && (
-                      <div className="mt-3 pl-7 space-y-3">
-                        <p className="text-sm text-neutral-700 leading-relaxed">{cap.description}</p>
-                        <ul className="space-y-2.5 pt-2 border-t border-black/10">
-                          {cap.points.map((pt) => (
-                            <li key={pt.title}>
-                              <div className="text-xs sm:text-sm font-medium text-[#0A0B0A]">
-                                {pt.title}
-                              </div>
-                              <div className="text-xs text-neutral-600 mt-0.5 leading-snug">
-                                {pt.detail}
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="pt-2">
-                          <Button
-                            onClick={() => {
-                              telemetry.ctaClick(`Book Demo - ${cap.id}`, 'platform_studio');
-                              openDemoDialog(`platform_${cap.id}`);
-                            }}
-                            className="w-auto min-h-[44px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium px-5 rounded-lg cursor-pointer transition-colors"
-                          >
-                            Schedule Project Walkthrough
-                          </Button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Uncropped Architectural Preview Container (Top on Phone) */}
-          <div className="order-1 lg:order-2 lg:col-span-7 bg-[#F6F7F6] rounded-2xl border border-black/10 p-2.5 sm:p-4">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-neutral-200 rounded-xl overflow-hidden flex items-center justify-center">
+        {/* Clean Asymmetric Visual Left + Open Editorial Specification Right */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center mt-10 sm:mt-14">
+          {/* Unboxed Full-Bleed Architectural Visual */}
+          <div className="lg:col-span-7">
+            <div className="aspect-[16/10] sm:aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F7F8F7]">
               <img
                 key={current.id}
                 src={current.image}
@@ -276,9 +190,44 @@ const PlatformStudio = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="pt-3 px-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 className="text-sm sm:text-base font-medium text-[#0A0B0A]">{current.title}</h3>
-              <span className="text-xs text-neutral-500 sm:text-right">{current.caption}</span>
+            <p className="text-xs sm:text-sm text-neutral-500 mt-3.5">
+              {current.caption}
+            </p>
+          </div>
+
+          {/* Open Editorial Narrative & Spec List */}
+          <div className="lg:col-span-5">
+            <div className="text-xs font-mono text-[#18A844] font-semibold mb-3">
+              0{displayIdx} / {current.tab}
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-medium text-[#0A0B0A] tracking-tight leading-tight">
+              {current.title}
+            </h3>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mt-3 mb-8">
+              {current.description}
+            </p>
+
+            <div className="border-t border-black/10 divide-y divide-black/10">
+              {current.points.map((pt) => (
+                <div key={pt.title} className="py-4">
+                  <div className="text-sm font-medium text-[#0A0B0A]">{pt.title}</div>
+                  <div className="text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed">
+                    {pt.detail}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-6">
+              <Button
+                onClick={() => {
+                  telemetry.ctaClick(`Book Demo - ${current.id}`, 'platform_studio');
+                  openDemoDialog(`platform_${current.id}`);
+                }}
+                className="w-full sm:w-auto min-h-[48px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-sm font-medium px-7 rounded-full cursor-pointer transition-colors"
+              >
+                Schedule Project Walkthrough
+              </Button>
             </div>
           </div>
         </div>

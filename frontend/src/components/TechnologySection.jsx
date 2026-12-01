@@ -5,9 +5,9 @@ const TechnologySection = () => {
   return (
     <section
       id="technology"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-[#F7F8F7] border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         <TechStackShowcase />
       </div>
     </section>

@@ -55,12 +55,12 @@ const FAQSection = () => {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-white border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-white border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08]">
+            <h2 className="text-3xl sm:text-5xl font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04]">
               Questions from development teams.
             </h2>
             <p className="text-sm sm:text-base text-neutral-600 mt-3 leading-relaxed">

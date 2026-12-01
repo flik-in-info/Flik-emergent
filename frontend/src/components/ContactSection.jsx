@@ -152,13 +152,13 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32 bg-[#F7F8F7] border-b border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
           <ContactIntro email={CONTACT_EMAIL} />
 
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-black/12 p-6 sm:p-10 shadow-[0_20px_50px_-28px_rgba(0,0,0,0.12)]">
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-10">
             {submitted ? (
               <ContactSuccess email={CONTACT_EMAIL} onReset={reset} />
             ) : (
