@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
-import { navItems, images } from '../data/mock';
+import { navItems } from '../data/mock';
 import { useDemoDialog } from '../context/DemoDialogContext';
 import { telemetry } from '../utils/telemetry';
+import FlikLogo from './FlikLogo';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -36,16 +37,9 @@ const Header = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
-          {/* High-Contrast Flik Brand Mark */}
-          <Link to="/" className="flex items-center gap-3 shrink-0 py-1">
-            <span className="inline-flex items-center justify-center bg-[#0A0B0A] px-2.5 py-1.5 rounded-lg">
-              <img
-                src={images.logo}
-                alt="Flik Explorer"
-                decoding="async"
-                className="h-6 sm:h-7 w-auto"
-              />
-            </span>
+          {/* Bare Flik Brand Wordmark (no background container) */}
+          <Link to="/" className="flex items-center shrink-0 py-1">
+            <FlikLogo variant="light" className="h-7 sm:h-8 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

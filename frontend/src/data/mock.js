@@ -1,10 +1,10 @@
 // Flik Explorer Site Content & Verified Brand Data
 
 export const navItems = [
-  { label: "Platform", href: "/#platform" },
   { label: "Walkthrough", href: "/#experience" },
+  { label: "Platform", href: "/#platform" },
   { label: "Technology", href: "/#technology" },
-  { label: "Economics", href: "/#difference" },
+  { label: "Comparison", href: "/#difference" },
   { label: "Clients", href: "/#clients" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -85,10 +85,10 @@ export const footerData = {
     "Interactive B2B property sales platform replacing sample flats and static brochures for residential developers across India.",
   copyright: "© 2026 Hastok Enterprise Pvt. Ltd. All rights reserved.",
   platform: [
-    { label: "Platform Capabilities", href: "/#platform" },
     { label: "Live Interior Tour", href: "/#experience" },
+    { label: "Platform Capabilities", href: "/#platform" },
     { label: "Infrastructure Stack", href: "/#technology" },
-    { label: "Sample Flat Economics", href: "/#difference" },
+    { label: "Sample Flat Comparison", href: "/#difference" },
   ],
   company: [
     { label: "Client Deployments", href: "/#clients" },

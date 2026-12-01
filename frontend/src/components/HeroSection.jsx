@@ -12,12 +12,12 @@ const HeroSection = () => {
     heroData.scenes.find((s) => s.id === selectedSceneId) || heroData.scenes[0];
 
   return (
-    <section id="hero" className="bg-white pt-24 sm:pt-32 pb-12 sm:pb-16 border-b border-black/10">
+    <section id="hero" className="bg-white pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 border-b border-black/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Architectural Opening */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 sm:mb-10">
           <div className="lg:col-span-7">
-            <h1 className="text-[2.2rem] sm:text-5xl lg:text-[3.85rem] font-medium text-[#0A0B0A] tracking-[-0.035em] leading-[1.04]">
+            <h1 className="text-[2.25rem] sm:text-5xl lg:text-[4rem] font-medium text-[#0A0B0A] tracking-[-0.038em] leading-[1.02]">
               {heroData.headline.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -55,7 +55,7 @@ const HeroSection = () => {
 
         {/* Full-Width Interactive Floor & Daylight Gallery */}
         <div className="rounded-2xl overflow-hidden border border-black/10 bg-[#0A0B0A] shadow-[0_24px_65px_-28px_rgba(0,0,0,0.22)]">
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:h-[470px] w-full overflow-hidden">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:h-[500px] w-full overflow-hidden">
             <img
               key={activeScene.src}
               src={activeScene.src}
@@ -82,9 +82,9 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Interactive Angle & Elevation Switcher Strip */}
+          {/* Indexed Elevation Switcher Strip */}
           <div className="bg-white border-t border-black/10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-black/10">
-            {heroData.scenes.map((scene) => {
+            {heroData.scenes.map((scene, idx) => {
               const isSelected = scene.id === selectedSceneId;
               return (
                 <button
@@ -103,10 +103,12 @@ const HeroSection = () => {
                   <div className="flex items-center justify-between gap-2 w-full">
                     <span className="text-xs sm:text-sm font-medium">{scene.label}</span>
                     <span
-                      className={`w-2 h-2 rounded-sm shrink-0 ${
-                        isSelected ? 'bg-[#22E55A]' : 'bg-neutral-300'
+                      className={`text-[10px] font-mono ${
+                        isSelected ? 'text-[#22E55A]' : 'text-neutral-400'
                       }`}
-                    />
+                    >
+                      0{idx + 1}
+                    </span>
                   </div>
                   <span
                     className={`text-[11px] font-mono mt-1 ${

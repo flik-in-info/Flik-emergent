@@ -4,8 +4,8 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { Toaster } from "./components/ui/sonner";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
-import PlatformStudio from "./components/PlatformStudio";
 import ExperienceSection from "./components/ExperienceSection";
+import PlatformStudio from "./components/PlatformStudio";
 import TechnologySection from "./components/TechnologySection";
 import DifferenceSection from "./components/DifferenceSection";
 import ClientsSection from "./components/ClientsSection";
@@ -15,7 +15,6 @@ import Footer from "./components/Footer";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import TermsOfService from "./components/TermsOfService";
 import PulseDashboard from "./components/telemetry/PulseDashboard";
-import MobileStickyCTA from "./components/MobileStickyCTA";
 import { DemoDialogProvider } from "./context/DemoDialogContext";
 import useTelemetryListeners from "./hooks/useTelemetryListeners";
 
@@ -60,13 +59,13 @@ const ScrollProgressBeam = () => {
 
 const LandingPage = () => {
   return (
-    <div className="bg-white text-[#0A0B0A] min-h-screen pb-24 lg:pb-0 relative overflow-x-clip">
+    <div className="bg-white text-[#0A0B0A] min-h-screen relative overflow-x-clip">
       <ScrollProgressBeam />
       <Header />
       <main>
         <HeroSection />
-        <PlatformStudio />
         <ExperienceSection />
+        <PlatformStudio />
         <TechnologySection />
         <DifferenceSection />
         <ClientsSection />
@@ -74,7 +73,6 @@ const LandingPage = () => {
         <ContactSection />
       </main>
       <Footer />
-      <MobileStickyCTA />
     </div>
   );
 };

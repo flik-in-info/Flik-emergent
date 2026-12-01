@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Linkedin, Instagram } from 'lucide-react';
-import { footerData, contactData, images } from '../data/mock';
+import { footerData, contactData } from '../data/mock';
 import AdminAuthModal, { isAdminAuthenticated } from './AdminAuthModal';
+import FlikLogo from './FlikLogo';
 
 const SOCIAL_LINKS = [
   { id: 'linkedin', label: 'LinkedIn', href: contactData.socials.linkedin, icon: Linkedin },
@@ -164,14 +165,8 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-6">
           <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center bg-[#0A0B0A] px-2.5 py-1.5 rounded-lg mb-4">
-              <img
-                src={images.logo}
-                alt="Flik Explorer"
-                loading="lazy"
-                decoding="async"
-                className="h-7 w-auto"
-              />
+            <Link to="/" className="inline-flex items-center mb-4 py-1">
+              <FlikLogo variant="light" className="h-7 w-auto" />
             </Link>
             <p className="text-neutral-600 text-sm leading-relaxed max-w-sm">{footerData.tagline}</p>
 

@@ -130,7 +130,7 @@ const PlatformStudio = () => {
   return (
     <section
       id="platform"
-      className="scroll-mt-20 py-14 sm:py-20 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-14 sm:py-20 bg-white border-b border-black/10"
     >
       <span id="capabilities" className="sr-only" />
       <span id="intelligence" className="sr-only" />
@@ -146,20 +146,23 @@ const PlatformStudio = () => {
 
           {/* Mobile Horizontal Capability Selector */}
           <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1">
-            {CAPABILITIES.map((cap) => {
+            {CAPABILITIES.map((cap, idx) => {
               const isSelected = cap.id === activeId;
               return (
                 <button
                   key={cap.id}
                   type="button"
                   onClick={() => handleSelect(cap.id)}
-                  className={`shrink-0 min-h-[44px] px-4 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`shrink-0 min-h-[44px] px-4 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer flex items-center gap-2 ${
                     isSelected
                       ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
-                      : 'bg-white text-neutral-700 border-black/15'
+                      : 'bg-[#F6F7F6] text-neutral-700 border-black/12'
                   }`}
                 >
-                  {cap.tab}
+                  <span className={`font-mono text-[10px] ${isSelected ? 'text-[#22E55A]' : 'text-neutral-400'}`}>
+                    0{idx + 1}
+                  </span>
+                  <span>{cap.tab}</span>
                 </button>
               );
             })}
@@ -168,37 +171,67 @@ const PlatformStudio = () => {
 
         {/* Split Asymmetric Architectural Studio */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* Left Open Accordion / List on Desktop, Below Image on Mobile */}
+          {/* Desktop Accordion Index / Mobile Active Detail */}
           <div className="order-2 lg:order-1 lg:col-span-5">
-            <div className="border-t border-b border-black/15 divide-y divide-black/10">
-              {CAPABILITIES.map((cap) => {
+            {/* Mobile single active card (avoids repeating the tab strip above) */}
+            <div className="lg:hidden rounded-2xl bg-[#F6F7F6] border border-black/10 p-5 space-y-4">
+              <div>
+                <h3 className="text-lg font-medium text-[#0A0B0A] tracking-tight">{current.tab}</h3>
+                <p className="text-sm text-neutral-700 leading-relaxed mt-2">{current.description}</p>
+              </div>
+              <ul className="space-y-3 pt-3 border-t border-black/10">
+                {current.points.map((pt) => (
+                  <li key={pt.title}>
+                    <div className="text-xs font-semibold text-[#0A0B0A]">{pt.title}</div>
+                    <div className="text-xs text-neutral-600 mt-0.5 leading-snug">{pt.detail}</div>
+                  </li>
+                ))}
+              </ul>
+              <Button
+                onClick={() => {
+                  telemetry.ctaClick(`Book Demo - ${current.id}`, 'platform_studio');
+                  openDemoDialog(`platform_${current.id}`);
+                }}
+                className="w-full min-h-[44px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium px-5 rounded-lg cursor-pointer transition-colors"
+              >
+                Schedule Project Walkthrough
+              </Button>
+            </div>
+
+            {/* Desktop Numbered Hairline Accordion */}
+            <div className="hidden lg:block border-t border-b border-black/15 divide-y divide-black/10">
+              {CAPABILITIES.map((cap, idx) => {
                 const isSelected = cap.id === activeId;
                 return (
                   <div
                     key={cap.id}
-                    className={`transition-colors ${isSelected ? 'bg-white px-4 py-5' : 'py-4 px-2 hover:bg-white/60'}`}
+                    className={`transition-colors ${isSelected ? 'bg-[#F6F7F6] px-5 py-5' : 'py-4 px-2 hover:bg-[#F6F7F6]/60'}`}
                   >
                     <button
                       type="button"
                       onClick={() => handleSelect(cap.id)}
                       className="w-full text-left flex items-center justify-between gap-3 min-h-[36px] cursor-pointer"
                     >
-                      <span
-                        className={`text-base sm:text-lg font-medium tracking-tight ${
-                          isSelected ? 'text-[#0A0B0A]' : 'text-neutral-600'
-                        }`}
-                      >
-                        {cap.tab}
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={`text-xs font-mono ${
+                            isSelected ? 'text-[#18A844] font-semibold' : 'text-neutral-400'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`text-lg font-medium tracking-tight ${
+                            isSelected ? 'text-[#0A0B0A]' : 'text-neutral-600'
+                          }`}
+                        >
+                          {cap.tab}
+                        </span>
                       </span>
-                      <span
-                        className={`w-2.5 h-2.5 rounded-sm shrink-0 transition-colors ${
-                          isSelected ? 'bg-[#22E55A]' : 'bg-neutral-300'
-                        }`}
-                      />
                     </button>
 
                     {isSelected && (
-                      <div className="mt-3 space-y-3">
+                      <div className="mt-3 pl-7 space-y-3">
                         <p className="text-sm text-neutral-700 leading-relaxed">{cap.description}</p>
                         <ul className="space-y-2.5 pt-2 border-t border-black/10">
                           {cap.points.map((pt) => (
@@ -218,7 +251,7 @@ const PlatformStudio = () => {
                               telemetry.ctaClick(`Book Demo - ${cap.id}`, 'platform_studio');
                               openDemoDialog(`platform_${cap.id}`);
                             }}
-                            className="w-full sm:w-auto min-h-[44px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium px-5 rounded-lg cursor-pointer transition-colors"
+                            className="w-auto min-h-[44px] bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium px-5 rounded-lg cursor-pointer transition-colors"
                           >
                             Schedule Project Walkthrough
                           </Button>
@@ -232,8 +265,8 @@ const PlatformStudio = () => {
           </div>
 
           {/* Right Uncropped Architectural Preview Container (Top on Phone) */}
-          <div className="order-1 lg:order-2 lg:col-span-7 bg-white rounded-2xl border border-black/10 p-2.5 sm:p-4 shadow-[0_20px_55px_-28px_rgba(0,0,0,0.14)]">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-neutral-100 rounded-xl overflow-hidden flex items-center justify-center">
+          <div className="order-1 lg:order-2 lg:col-span-7 bg-[#F6F7F6] rounded-2xl border border-black/10 p-2.5 sm:p-4">
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-neutral-200 rounded-xl overflow-hidden flex items-center justify-center">
               <img
                 key={current.id}
                 src={current.image}

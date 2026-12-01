@@ -155,7 +155,7 @@ const ContactSection = () => {
       className="scroll-mt-20 py-14 sm:py-20 bg-[#F6F7F6] border-b border-black/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <ContactIntro email={CONTACT_EMAIL} />
 
           <div className="lg:col-span-7 rounded-2xl bg-white border border-black/12 p-5 sm:p-8 shadow-[0_20px_50px_-28px_rgba(0,0,0,0.12)]">

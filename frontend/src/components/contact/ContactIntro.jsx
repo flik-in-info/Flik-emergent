@@ -28,15 +28,17 @@ const ContactChannel = ({ href, icon: Icon, label, sublabel, testId, target, onC
 );
 
 const ContactIntro = ({ email }) => (
-  <div className="lg:col-span-5">
-    <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] mb-4">
-      Bring your upcoming tower launch into interactive 3D.
-    </h2>
-    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-7">
-      Share your project timeline, CAD status, or sales gallery schedule. Our founding engineering team replies within one business day.
-    </p>
+  <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+    <div>
+      <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] mb-4">
+        Bring your upcoming tower launch into interactive 3D.
+      </h2>
+      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+        Share your project timeline, CAD status, or sales gallery schedule. Our founding engineering team replies within one business day.
+      </p>
+    </div>
 
-    <div className="flex flex-col gap-3">
+    <div className="space-y-3">
       <ContactChannel
         href={`mailto:${email}`}
         icon={Mail}
@@ -63,6 +65,11 @@ const ContactIntro = ({ email }) => (
         telemetryLoc="contact_intro"
         onClick={() => telemetry.whatsAppClick('contact_intro')}
       />
+
+      <div className="pt-3 border-t border-black/10 flex items-center justify-between text-xs font-mono text-neutral-500">
+        <span>Mumbai &amp; Pan-India Delivery</span>
+        <span>2–4 Weeks Onboarding</span>
+      </div>
     </div>
   </div>
 );
