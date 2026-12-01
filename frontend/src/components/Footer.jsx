@@ -121,7 +121,7 @@ const Footer = () => {
   return (
     <footer className="bg-white border-t border-black/10">
       {/* Ecosystem Programs Strip on White */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 border-b border-black/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 sm:pb-16 border-b border-black/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
           <div>
             <h3 className="text-lg sm:text-2xl font-medium text-[#0A0B0A] tracking-tight">

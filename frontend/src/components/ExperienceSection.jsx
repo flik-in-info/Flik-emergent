@@ -43,10 +43,10 @@ const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="scroll-mt-20 py-14 sm:py-20 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-[#F6F7F6] border-b border-black/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
             <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08]">
               Step inside the residence in your browser.

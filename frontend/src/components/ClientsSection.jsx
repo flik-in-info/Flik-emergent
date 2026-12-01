@@ -40,10 +40,10 @@ const ClientsSection = () => {
     <section
       id="clients"
       aria-label="Developer Deployments"
-      className="scroll-mt-20 py-14 sm:py-16 bg-[#F6F7F6] border-b border-black/10"
+      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-[#F6F7F6] border-b border-black/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <h2 className="text-2xl sm:text-3xl font-medium text-[#0A0B0A] tracking-[-0.03em]">
               Deployed with residential developers across India.
@@ -64,7 +64,7 @@ const ClientsSection = () => {
               data-testid={`client-card-${client.id}`}
               className="rounded-xl overflow-hidden bg-white border border-black/10 flex flex-col"
             >
-              <div className="h-24 sm:h-28 bg-white px-4 py-3 flex items-center justify-center">
+              <div className="h-28 sm:h-32 bg-white px-5 py-4 flex items-center justify-center">
                 <img
                   src={client.logo}
                   alt={client.alt}

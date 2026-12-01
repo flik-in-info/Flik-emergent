@@ -130,14 +130,14 @@ const PlatformStudio = () => {
   return (
     <section
       id="platform"
-      className="scroll-mt-20 py-14 sm:py-20 bg-white border-b border-black/10"
+      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-white border-b border-black/10"
     >
       <span id="capabilities" className="sr-only" />
       <span id="intelligence" className="sr-only" />
       <span id="teams" className="sr-only" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
             <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] max-w-2xl">
               Built to replace static brochures and convert under-construction buyers.

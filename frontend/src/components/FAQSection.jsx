@@ -55,7 +55,7 @@ const FAQSection = () => {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 py-14 sm:py-20 bg-white border-b border-black/10"
+      className="scroll-mt-20 py-16 sm:py-24 lg:py-28 bg-white border-b border-black/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">

@@ -41,11 +41,12 @@ const TECH_PARTNERS = [
       'Nanite virtualized micro-polygon geometry and Lumen dynamic global illumination rendering architectural interiors and exteriors at high frame rates.',
     stats: '60 FPS Ultra-HD',
     latency: '< 16.6ms frame',
-    accent: '#00a2ff',
-    glow: 'rgba(0, 162, 255, 0.42)',
-    coords: { x: -16, y: -19 },
+    accent: '#0284c7',
+    softBg: '#f0f9ff',
+    glow: 'rgba(2, 132, 199, 0.22)',
+    coords: { x: -17, y: -19 },
     Logo: UnrealEngineLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'nvidia',
@@ -58,11 +59,12 @@ const TECH_PARTNERS = [
       'Official NVIDIA Inception member pipeline using hardware ray reconstruction and RTX cloud instances for crisp browser delivery.',
     stats: 'Sub-50ms Latency',
     latency: 'DLSS 3.5 Neural',
-    accent: '#76b900',
-    glow: 'rgba(118, 185, 0, 0.48)',
-    coords: { x: 16, y: -19 },
+    accent: '#5ea300',
+    softBg: '#f4fce3',
+    glow: 'rgba(94, 163, 0, 0.22)',
+    coords: { x: 17, y: -19 },
     Logo: NvidiaLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'epic',
@@ -75,11 +77,12 @@ const TECH_PARTNERS = [
       'Enterprise engine toolchain, Quixel Megascans surface photogrammetry, and calibrated PBR shaders matching physical stone and timber schedules.',
     stats: 'Enterprise License',
     latency: 'PBR Shaders',
-    accent: '#e2e8f0',
-    glow: 'rgba(226, 232, 240, 0.35)',
-    coords: { x: -32, y: -27 },
+    accent: '#0a0b0a',
+    softBg: '#f5f5f5',
+    glow: 'rgba(10, 11, 10, 0.16)',
+    coords: { x: -33, y: -27 },
     Logo: EpicGamesLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'cesium',
@@ -92,11 +95,12 @@ const TECH_PARTNERS = [
       'Open-standard geospatial terrain and surrounding urban elevation context anchoring balcony sightlines accurately across every floor.',
     stats: 'WGS84 Accurate',
     latency: 'OGC 3D Tiles',
-    accent: '#00d4b8',
-    glow: 'rgba(0, 212, 184, 0.42)',
-    coords: { x: -20, y: 15 },
+    accent: '#0d9488',
+    softBg: '#f0fdfa',
+    glow: 'rgba(13, 148, 136, 0.22)',
+    coords: { x: -23, y: 11 },
     Logo: CesiumLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'aws',
@@ -109,11 +113,12 @@ const TECH_PARTNERS = [
       'AWS Activate cloud architecture distributing low-latency tour links so NRI families across Dubai, London, Singapore, and the US join together.',
     stats: 'Global Edge POPs',
     latency: 'Multi-Region CDN',
-    accent: '#ff9900',
-    glow: 'rgba(255, 153, 0, 0.42)',
-    coords: { x: 20, y: 15 },
+    accent: '#d97706',
+    softBg: '#fffbeb',
+    glow: 'rgba(217, 119, 6, 0.22)',
+    coords: { x: 23, y: 11 },
     Logo: AwsLogo,
-    logoClass: 'w-9 h-7 sm:w-10 sm:h-8',
+    logoClass: 'w-9 h-7',
   },
   {
     id: 'google-maps',
@@ -126,11 +131,12 @@ const TECH_PARTNERS = [
       'Ingests surrounding arterial roads, city geometry, coastline contours, and true cardinal solar orientation directly around the development plot.',
     stats: '2,500+ Cities',
     latency: 'Geospatial Mesh',
-    accent: '#4285f4',
-    glow: 'rgba(66, 133, 244, 0.42)',
-    coords: { x: 32, y: -27 },
+    accent: '#2563eb',
+    softBg: '#eff6ff',
+    glow: 'rgba(37, 99, 235, 0.22)',
+    coords: { x: 33, y: -27 },
     Logo: GoogleMapsLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'meta',
@@ -143,11 +149,12 @@ const TECH_PARTNERS = [
       'Zero-install browser WebXR and Meta Quest support available when developer experience galleries incorporate untethered headset walk-ins.',
     stats: 'WebXR Ready',
     latency: '90Hz Refresh',
-    accent: '#0081fb',
-    glow: 'rgba(0, 129, 251, 0.42)',
-    coords: { x: -37, y: -1 },
+    accent: '#0064e0',
+    softBg: '#eff6ff',
+    glow: 'rgba(0, 100, 224, 0.22)',
+    coords: { x: -36, y: 0 },
     Logo: MetaLogo,
-    logoClass: 'w-8 h-7 sm:w-9 sm:h-8',
+    logoClass: 'w-8 h-7',
   },
   {
     id: 'apple',
@@ -160,11 +167,12 @@ const TECH_PARTNERS = [
       'High-density spatial optical clarity and spatial audio tuned for private developer lounges and penthouse previews.',
     stats: 'Micro-OLED 4K',
     latency: 'Stereo Optics',
-    accent: '#f8fafc',
-    glow: 'rgba(248, 250, 252, 0.35)',
-    coords: { x: 37, y: -1 },
+    accent: '#0a0b0a',
+    softBg: '#f5f5f5',
+    glow: 'rgba(10, 11, 10, 0.16)',
+    coords: { x: 36, y: 0 },
     Logo: AppleLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'autodesk',
@@ -177,11 +185,12 @@ const TECH_PARTNERS = [
       'Direct ingestion of architectural CAD, Revit, and IFC drawings enabling 2 to 4 week deployment and painless structural revision updates.',
     stats: '2–4 Wk Pipeline',
     latency: 'IFC / RVT Native',
-    accent: '#ff4757',
-    glow: 'rgba(255, 71, 87, 0.42)',
-    coords: { x: -33, y: 29 },
+    accent: '#dc2626',
+    softBg: '#fef2f2',
+    glow: 'rgba(220, 38, 38, 0.22)',
+    coords: { x: -33, y: 25 },
     Logo: AutodeskLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'matterport',
@@ -194,11 +203,12 @@ const TECH_PARTNERS = [
       'Centimeter-accurate LiDAR interior captures aligned directly alongside upcoming floor configurations and material options.',
     stats: 'LiDAR Precision',
     latency: 'Point Cloud Sync',
-    accent: '#ff3158',
-    glow: 'rgba(255, 49, 88, 0.42)',
-    coords: { x: -13, y: 36 },
+    accent: '#e11d48',
+    softBg: '#fff1f2',
+    glow: 'rgba(225, 29, 72, 0.22)',
+    coords: { x: -16, y: 31 },
     Logo: MatterportEmblem,
-    logoClass: 'w-8 h-8 sm:w-9 sm:h-9',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'elevenlabs',
@@ -211,11 +221,12 @@ const TECH_PARTNERS = [
       'Backed by ElevenLabs Grants to narrate floor attributes, sunlight orientation, and amenity walkthroughs across 29+ buyer languages.',
     stats: '29+ Languages',
     latency: 'Multilingual Voice',
-    accent: '#a855f7',
-    glow: 'rgba(168, 85, 247, 0.45)',
-    coords: { x: 13, y: 36 },
+    accent: '#7c3aed',
+    softBg: '#f5f3ff',
+    glow: 'rgba(124, 58, 237, 0.22)',
+    coords: { x: 16, y: 31 },
     Logo: ElevenLabsLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
   {
     id: 'samsung',
@@ -228,11 +239,12 @@ const TECH_PARTNERS = [
       'Tuned output scaling for large-format curved display walls and multi-touch negotiation tables inside flagship sales centers.',
     stats: '8K HDR Wall',
     latency: '120Hz Gallery Sync',
-    accent: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.42)',
-    coords: { x: 33, y: 29 },
+    accent: '#1d4ed8',
+    softBg: '#eff6ff',
+    glow: 'rgba(29, 78, 216, 0.22)',
+    coords: { x: 33, y: 25 },
     Logo: SamsungLogo,
-    logoClass: 'w-12 h-6 sm:w-14 sm:h-7',
+    logoClass: 'w-11 h-5',
   },
   {
     id: 'epson',
@@ -245,11 +257,12 @@ const TECH_PARTNERS = [
       'Multi-projector edge-blending and geometric warping profiles built for wrap-around sales lounge rooms and projection pods.',
     stats: '360° Projection',
     latency: 'Laser Blending',
-    accent: '#60a5fa',
-    glow: 'rgba(96, 165, 250, 0.42)',
-    coords: { x: 0, y: -32 },
+    accent: '#2563eb',
+    softBg: '#eff6ff',
+    glow: 'rgba(37, 99, 235, 0.22)',
+    coords: { x: 0, y: -33 },
     Logo: EpsonLogo,
-    logoClass: 'w-12 h-6 sm:w-14 sm:h-7',
+    logoClass: 'w-11 h-5',
   },
   {
     id: 'anthropic',
@@ -262,11 +275,12 @@ const TECH_PARTNERS = [
       'Natural language buyer assistance workflows exploring sunlight hours, apartment dimensions, and finish comparisons.',
     stats: 'Claude Startups',
     latency: 'Reasoning Core',
-    accent: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.45)',
-    coords: { x: 0, y: 27 },
+    accent: '#c25e00',
+    softBg: '#fff7ed',
+    glow: 'rgba(194, 94, 0, 0.22)',
+    coords: { x: 0, y: 22 },
     Logo: AnthropicLogo,
-    logoClass: 'w-7 h-7 sm:w-8 sm:h-8',
+    logoClass: 'w-7 h-7',
   },
 ];
 
@@ -308,7 +322,6 @@ const TechStackShowcase = () => {
     telemetry.ctaClick(`tech_partner_${partner.id}`, 'technology_showcase');
   };
 
-  // Subtle 3D parallax stage tilt
   const handleMouseMove = useCallback((e) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -325,20 +338,18 @@ const TechStackShowcase = () => {
     setHoveredPartnerId(null);
   }, []);
 
-  // Precision orbital radar sweep
   useEffect(() => {
     let animId;
     const startTime = Date.now();
     const animate = () => {
       const elapsed = (Date.now() - startTime) / 1000;
-      setRadarAngle((elapsed * 28) % 360);
+      setRadarAngle((elapsed * 26) % 360);
       animId = requestAnimationFrame(animate);
     };
     animId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  // Auto-scan tour cycle
   useEffect(() => {
     if (!autoTourActive) return;
     const interval = setInterval(() => {
@@ -351,7 +362,7 @@ const TechStackShowcase = () => {
     return () => clearInterval(interval);
   }, [autoTourActive, filteredPartners]);
 
-  // Canvas ambient particles & streaming data photons
+  // Subtle architectural grid dust & streaming photons on pure white canvas
   useEffect(() => {
     if (viewMode !== 'constellation') return;
     const canvas = canvasRef.current;
@@ -370,12 +381,12 @@ const TechStackShowcase = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const dust = Array.from({ length: 34 }, () => ({
+    const nodes = Array.from({ length: 28 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 1.3 + 0.5,
-      alpha: Math.random() * 0.35 + 0.12,
-      speed: Math.random() * 0.12 + 0.04,
+      size: Math.random() * 1.4 + 0.6,
+      alpha: Math.random() * 0.08 + 0.03,
+      speed: Math.random() * 0.1 + 0.03,
     }));
 
     const photons = Array.from({ length: 5 }, (_, i) => ({
@@ -386,12 +397,12 @@ const TechStackShowcase = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      dust.forEach((d) => {
-        d.y -= d.speed;
-        if (d.y < 0) d.y = height;
-        ctx.fillStyle = `rgba(255, 255, 255, ${d.alpha})`;
+      nodes.forEach((n) => {
+        n.y -= n.speed;
+        if (n.y < 0) n.y = height;
+        ctx.fillStyle = `rgba(10, 11, 10, ${n.alpha})`;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -400,7 +411,7 @@ const TechStackShowcase = () => {
         const cy = height / 2;
         const tx = cx + (activePartner.coords.x / 100) * width;
         const ty = cy + (activePartner.coords.y / 100) * height;
-        const color = activePartner.accent || '#22E55A';
+        const color = activePartner.accent || '#18A844';
 
         photons.forEach((p) => {
           p.progress += p.speed;
@@ -411,7 +422,7 @@ const TechStackShowcase = () => {
 
           ctx.fillStyle = color;
           ctx.beginPath();
-          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
           ctx.fill();
         });
       }
@@ -428,19 +439,18 @@ const TechStackShowcase = () => {
 
   return (
     <div id="industry-leaders">
-      {/* Light-Canvas Architectural Header & Controls Above Spatial Viewport */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6 sm:mb-8">
+      {/* Header & Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
         <div>
           <h2 className="text-2xl sm:text-4xl font-medium text-[#0A0B0A] tracking-[-0.03em] leading-[1.08] max-w-2xl">
             Built on production 3D and cloud standards.
           </h2>
-          <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+          <p className="text-sm sm:text-base text-neutral-600 mt-2.5 max-w-2xl">
             Every architectural partner and streaming protocol powering photorealistic interiors, accurate skyline geometry, and instant browser delivery.
           </p>
         </div>
 
-        {/* Mode & Auto-Scan Controls */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
           {viewMode === 'constellation' && (
             <button
               type="button"
@@ -448,7 +458,7 @@ const TechStackShowcase = () => {
                 setAutoTourActive(!autoTourActive);
                 telemetry.ctaClick(`tech_autotour_${!autoTourActive}`);
               }}
-              className={`hidden md:inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-mono border transition-colors cursor-pointer ${
+              className={`hidden md:inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono border transition-colors cursor-pointer ${
                 autoTourActive
                   ? 'bg-[#22E55A] border-[#0A0B0A] text-[#0A0B0A] font-semibold'
                   : 'bg-white border-black/15 text-neutral-700 hover:border-black'
@@ -463,7 +473,7 @@ const TechStackShowcase = () => {
             <button
               type="button"
               onClick={() => setViewMode('constellation')}
-              className={`flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === 'constellation'
                   ? 'bg-[#0A0B0A] text-white font-semibold'
                   : 'text-neutral-600 hover:text-black'
@@ -476,7 +486,7 @@ const TechStackShowcase = () => {
             <button
               type="button"
               onClick={() => setViewMode('matrix')}
-              className={`flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === 'matrix'
                   ? 'bg-[#0A0B0A] text-white font-semibold'
                   : 'text-neutral-600 hover:text-black'
@@ -489,8 +499,8 @@ const TechStackShowcase = () => {
         </div>
       </div>
 
-      {/* Swipeable Protocol Category Filters */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 -mx-1 px-1">
+      {/* Swipeable Layer Filter Strip */}
+      <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-6 -mx-1 px-1">
         {ARCHITECTURE_LAYERS.map((layer) => {
           const isCurrent = selectedLayer === layer.id;
           const Icon = layer.icon;
@@ -502,7 +512,7 @@ const TechStackShowcase = () => {
                 setSelectedLayer(layer.id);
                 telemetry.ctaClick(`tech_layer_${layer.id}`);
               }}
-              className={`shrink-0 flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+              className={`shrink-0 flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                 isCurrent
                   ? 'bg-[#22E55A] border-[#0A0B0A] text-[#0A0B0A] font-semibold'
                   : 'bg-white border-black/12 text-neutral-700 hover:border-black'
@@ -516,18 +526,19 @@ const TechStackShowcase = () => {
         })}
       </div>
 
-      {/* VIEW MODE 1: REFINED OBSIDIAN SPATIAL CONSTELLATION */}
+      {/* VIEW MODE 1: SPACIOUS WHITE-BG ORBITAL CONSTELLATION */}
       {viewMode === 'constellation' && (
         <div>
-          {/* Desktop 3D Perspective Orbital Console */}
+          {/* Desktop Interactive Spatial Stage on Pure White */}
           <div
             ref={containerRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ perspective: '1200px' }}
-            className="hidden md:block relative w-full h-[450px] lg:h-[470px] rounded-3xl bg-[#07080B] border border-black/20 overflow-hidden shadow-[0_28px_75px_-28px_rgba(0,0,0,0.28)]"
+            className="hidden md:block relative w-full h-[580px] lg:h-[620px] rounded-3xl bg-white border border-black/12 overflow-hidden shadow-[0_24px_70px_-30px_rgba(0,0,0,0.12)]"
           >
-            {/* Particle Dust & Streaming Data Photon Layer */}
+            {/* Subtle Architectural Coordinate Grid & Photons */}
+            <div className="absolute inset-0 bg-schematic-grid opacity-45 pointer-events-none" />
             <canvas
               ref={canvasRef}
               className="absolute inset-0 w-full h-full pointer-events-none z-10"
@@ -536,7 +547,7 @@ const TechStackShowcase = () => {
             {/* Tilting Orbital Stage */}
             <div
               style={{
-                transform: `rotateX(${-mouseTilt.y * 4.5}deg) rotateY(${mouseTilt.x * 6}deg)`,
+                transform: `rotateX(${-mouseTilt.y * 3.5}deg) rotateY(${mouseTilt.x * 5}deg)`,
                 transformStyle: 'preserve-3d',
                 transition: 'transform 0.16s cubic-bezier(0.2, 0, 0, 1)',
               }}
@@ -545,58 +556,58 @@ const TechStackShowcase = () => {
               {/* Orbital SVG Rings, Radar Sweep & Active Beam */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <radialGradient id="coreHubGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#22E55A" stopOpacity="0.16" />
+                  <radialGradient id="coreHubLightGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#22E55A" stopOpacity="0.14" />
                     <stop offset="55%" stopColor="#22E55A" stopOpacity="0.03" />
-                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                   </radialGradient>
 
-                  <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#22E55A" stopOpacity="0.92" />
-                    <stop offset="65%" stopColor={activePartner.accent || '#22E55A'} stopOpacity="0.82" />
-                    <stop offset="100%" stopColor={activePartner.accent || '#22E55A'} stopOpacity="0.35" />
+                  <linearGradient id="beamLightGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#18A844" stopOpacity="0.92" />
+                    <stop offset="65%" stopColor={activePartner.accent || '#18A844'} stopOpacity="0.88" />
+                    <stop offset="100%" stopColor={activePartner.accent || '#18A844'} stopOpacity="0.5" />
                   </linearGradient>
 
-                  <linearGradient id="radarSweepGrad" x1="50%" y1="50%" x2="100%" y2="50%">
+                  <linearGradient id="radarLightSweep" x1="50%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="transparent" stopOpacity="0" />
-                    <stop offset="85%" stopColor="#22E55A" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#22E55A" stopOpacity="0.28" />
+                    <stop offset="85%" stopColor="#18A844" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#18A844" stopOpacity="0.26" />
                   </linearGradient>
                 </defs>
 
-                <circle cx="50%" cy="50%" r="310" fill="url(#coreHubGlow)" />
-                <circle cx="50%" cy="50%" r="128" fill="none" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 6" />
-                <circle cx="50%" cy="50%" r="205" fill="none" stroke="rgba(255,255,255,0.05)" strokeDasharray="5 9" />
-                <circle cx="50%" cy="50%" r="285" fill="none" stroke="rgba(255,255,255,0.03)" strokeDasharray="2 8" />
+                <circle cx="50%" cy="50%" r="340" fill="url(#coreHubLightGlow)" />
+                <circle cx="50%" cy="50%" r="150" fill="none" stroke="rgba(10,11,10,0.08)" strokeDasharray="4 6" />
+                <circle cx="50%" cy="50%" r="245" fill="none" stroke="rgba(10,11,10,0.06)" strokeDasharray="6 9" />
+                <circle cx="50%" cy="50%" r="345" fill="none" stroke="rgba(10,11,10,0.045)" strokeDasharray="3 8" />
 
                 {/* Clean crosshair axes */}
-                <line x1="0%" y1="50%" x2="100%" y2="50%" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
-                <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
+                <line x1="0%" y1="50%" x2="100%" y2="50%" stroke="rgba(10,11,10,0.05)" strokeWidth="1" />
+                <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="rgba(10,11,10,0.05)" strokeWidth="1" />
 
-                {/* Rotating Radar Sweep */}
+                {/* Rotating Precision Sweep */}
                 <g style={{ transform: `rotate(${radarAngle}deg)`, transformOrigin: '50% 50%' }}>
                   <line
                     x1="50%"
                     y1="50%"
                     x2="86%"
                     y2="50%"
-                    stroke="url(#radarSweepGrad)"
-                    strokeWidth="1.5"
+                    stroke="url(#radarLightSweep)"
+                    strokeWidth="2"
                     strokeLinecap="round"
                   />
                 </g>
 
                 {/* Non-overlapping Perimeter Telemetry Coordinates */}
-                <text x="50%" y="20" textAnchor="middle" fill="rgba(255,255,255,0.28)" fontSize="9" fontFamily="monospace">
+                <text x="50%" y="22" textAnchor="middle" fill="rgba(10,11,10,0.42)" fontSize="10" fontFamily="monospace">
                   000° NORTH
                 </text>
-                <text x="50%" y="97%" textAnchor="middle" fill="rgba(255,255,255,0.28)" fontSize="9" fontFamily="monospace">
+                <text x="50%" y="97.2%" textAnchor="middle" fill="rgba(10,11,10,0.42)" fontSize="10" fontFamily="monospace">
                   180° SOUTH
                 </text>
-                <text x="18" y="48.5%" textAnchor="start" fill="rgba(255,255,255,0.28)" fontSize="9" fontFamily="monospace">
+                <text x="20" y="48.5%" textAnchor="start" fill="rgba(10,11,10,0.42)" fontSize="10" fontFamily="monospace">
                   270° WEST
                 </text>
-                <text x="98%" y="48.5%" textAnchor="end" fill="rgba(255,255,255,0.28)" fontSize="9" fontFamily="monospace">
+                <text x="98%" y="48.5%" textAnchor="end" fill="rgba(10,11,10,0.42)" fontSize="10" fontFamily="monospace">
                   090° EAST
                 </text>
 
@@ -608,7 +619,7 @@ const TechStackShowcase = () => {
                     y1="50%"
                     x2={`${50 + p.coords.x}%`}
                     y2={`${50 + p.coords.y}%`}
-                    stroke="rgba(255,255,255,0.05)"
+                    stroke="rgba(10,11,10,0.07)"
                     strokeWidth="1"
                   />
                 ))}
@@ -621,9 +632,9 @@ const TechStackShowcase = () => {
                       y1="50%"
                       x2={`${50 + activePartner.coords.x}%`}
                       y2={`${50 + activePartner.coords.y}%`}
-                      stroke={activePartner.accent || '#22E55A'}
-                      strokeWidth="4.5"
-                      strokeOpacity="0.18"
+                      stroke={activePartner.accent || '#18A844'}
+                      strokeWidth="5"
+                      strokeOpacity="0.14"
                       strokeLinecap="round"
                     />
                     <line
@@ -631,23 +642,23 @@ const TechStackShowcase = () => {
                       y1="50%"
                       x2={`${50 + activePartner.coords.x}%`}
                       y2={`${50 + activePartner.coords.y}%`}
-                      stroke="url(#beamGradient)"
-                      strokeWidth="1.8"
+                      stroke="url(#beamLightGradient)"
+                      strokeWidth="2"
                       strokeDasharray="6 4"
                     />
                   </g>
                 )}
               </svg>
 
-              {/* Center Core Hub */}
+              {/* Center Core Hub on Pure White */}
               <div
                 style={{ transform: 'translate(-50%, -50%) translateZ(36px)' }}
                 className="absolute top-1/2 left-1/2 z-20 flex flex-col items-center pointer-events-none"
               >
-                <div className="px-4 py-3 rounded-2xl bg-[#0D0F13] border border-[#22E55A]/55 shadow-[0_0_45px_rgba(34,229,90,0.22)] flex items-center justify-center">
-                  <FlikLogo variant="dark" className="h-8 w-auto" />
+                <div className="px-5 py-3.5 rounded-2xl bg-white border-2 border-[#22E55A] shadow-[0_14px_40px_-10px_rgba(34,229,90,0.3)] flex items-center justify-center">
+                  <FlikLogo variant="light" className="h-8 w-auto" />
                 </div>
-                <div className="mt-2 px-3 py-0.5 rounded bg-[#0D0F13]/95 border border-[#22E55A]/30 text-[9px] font-mono text-[#22E55A] tracking-[0.14em] uppercase">
+                <div className="mt-2.5 px-3 py-0.5 rounded bg-[#F6F7F6] border border-[#22E55A]/45 text-[9px] font-mono text-[#148F37] font-medium tracking-[0.14em] uppercase">
                   FLIK SPATIAL CORE
                 </div>
               </div>
@@ -659,7 +670,7 @@ const TechStackShowcase = () => {
                 const LogoComponent = partner.Logo;
                 const leftPercent = 50 + partner.coords.x;
                 const topPercent = 50 + partner.coords.y;
-                const depthZ = isSelected ? 48 : 20 + Math.abs(partner.coords.x) * 0.45;
+                const depthZ = isSelected ? 48 : 20 + Math.abs(partner.coords.x) * 0.4;
 
                 return (
                   <button
@@ -669,28 +680,28 @@ const TechStackShowcase = () => {
                       left: `${leftPercent}%`,
                       top: `${topPercent}%`,
                       transform: `translate(-50%, -50%) translateZ(${depthZ}px)`,
-                      opacity: matchesFilter ? 1 : 0.22,
+                      opacity: matchesFilter ? 1 : 0.24,
                       filter: matchesFilter ? 'none' : 'grayscale(100%)',
                       transition: 'opacity 0.25s ease, transform 0.2s ease',
                     }}
                     onMouseEnter={() => setHoveredPartnerId(partner.id)}
                     onMouseLeave={() => setHoveredPartnerId(null)}
                     onClick={() => handleSelectPartner(partner)}
-                    className={`absolute z-30 cursor-pointer group ${
-                      isSelected ? 'scale-110 z-40' : 'hover:scale-105'
+                    className={`absolute z-30 cursor-pointer group flex flex-col items-center ${
+                      isSelected ? 'scale-108 z-40' : 'hover:scale-105'
                     }`}
                   >
                     <div
                       style={{
                         borderColor: isSelected ? partner.accent : undefined,
-                        boxShadow: isSelected
-                          ? `0 0 28px ${partner.glow}, inset 0 0 12px ${partner.glow}`
-                          : undefined,
+                        backgroundColor: isSelected ? partner.softBg : undefined,
+                        color: isSelected ? partner.accent : undefined,
+                        boxShadow: isSelected ? `0 12px 30px -8px ${partner.glow}` : undefined,
                       }}
-                      className={`relative p-2.5 sm:p-3 rounded-xl border flex items-center justify-center transition-all duration-200 ${
+                      className={`w-[62px] h-[54px] rounded-xl border flex items-center justify-center transition-all duration-200 ${
                         isSelected
-                          ? 'bg-white/[0.14] text-white'
-                          : 'bg-[#101217]/95 border-white/12 group-hover:border-white/35 text-neutral-300 group-hover:text-white shadow-lg'
+                          ? 'border-2'
+                          : 'bg-white border-black/12 group-hover:border-black/40 text-[#0A0B0A] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.12)]'
                       }`}
                     >
                       <LogoComponent className={partner.logoClass} />
@@ -699,13 +710,14 @@ const TechStackShowcase = () => {
                     <div className="mt-1.5 whitespace-nowrap flex justify-center pointer-events-none">
                       <span
                         style={{
-                          borderColor: isSelected ? `${partner.accent}60` : undefined,
+                          borderColor: isSelected ? partner.accent : undefined,
                           color: isSelected ? partner.accent : undefined,
+                          backgroundColor: isSelected ? partner.softBg : undefined,
                         }}
-                        className={`text-[10px] sm:text-[11px] font-medium tracking-tight px-2 py-0.5 rounded border transition-colors ${
+                        className={`text-[11px] font-medium tracking-tight px-2.5 py-0.5 rounded border transition-colors ${
                           isSelected
-                            ? 'bg-[#090A0D] font-semibold'
-                            : 'text-neutral-400 group-hover:text-white bg-[#090A0D]/80 border-white/10'
+                            ? 'font-semibold shadow-sm'
+                            : 'text-neutral-700 group-hover:text-black bg-white/95 border-black/10'
                         }`}
                       >
                         {partner.name}
@@ -717,19 +729,19 @@ const TechStackShowcase = () => {
             </div>
           </div>
 
-          {/* Mobile Dark Spatial Partner Console */}
-          <div className="md:hidden rounded-2xl bg-[#07080B] border border-black/20 p-4 mb-4 shadow-xl">
-            <div className="flex items-center justify-between mb-3.5 pb-3 border-b border-white/10">
+          {/* Mobile Light Spatial Partner Console */}
+          <div className="md:hidden rounded-2xl bg-white border border-black/12 p-4 sm:p-5 mb-5 shadow-sm">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
               <div className="flex items-center gap-2.5">
-                <FlikLogo variant="dark" className="h-5 w-auto" />
-                <span className="text-[11px] font-mono text-[#22E55A]">14 Protocols</span>
+                <FlikLogo variant="light" className="h-5 w-auto" />
+                <span className="text-[11px] font-mono text-[#18A844] font-medium">14 Protocols</span>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">
                 Tap to inspect
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-3">
               {filteredPartners.map((partner) => {
                 const isSelected = activePartner.id === partner.id;
                 const LogoComponent = partner.Logo;
@@ -740,88 +752,95 @@ const TechStackShowcase = () => {
                     onClick={() => handleSelectPartner(partner)}
                     style={{
                       borderColor: isSelected ? partner.accent : undefined,
-                      boxShadow: isSelected ? `0 0 18px ${partner.glow}` : undefined,
+                      backgroundColor: isSelected ? partner.softBg : undefined,
+                      color: isSelected ? partner.accent : undefined,
                     }}
-                    className={`min-h-[76px] px-2.5 py-3 rounded-xl border flex flex-col items-center justify-center gap-2 text-center transition-colors cursor-pointer ${
+                    className={`min-h-[88px] px-3 py-3.5 rounded-xl border flex flex-col items-center justify-center gap-2.5 text-center transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-white/[0.12] text-white'
-                        : 'bg-white/[0.03] border-white/10 text-neutral-300'
+                        ? 'border-2 font-semibold'
+                        : 'bg-[#F6F7F6] border-black/10 text-[#0A0B0A]'
                     }`}
                   >
-                    <LogoComponent className="w-6 h-6 shrink-0" />
-                    <span className="text-[11px] leading-snug font-medium">{partner.name}</span>
+                    <LogoComponent className={`${partner.logoClass} shrink-0`} />
+                    <span className="text-xs leading-snug font-medium text-[#0A0B0A]">
+                      {partner.name}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Unified Mission Control Telemetry Specification Dock */}
+          {/* Unified White Specification Inspector Dock */}
           <div
             style={{
-              borderColor: `${activePartner.accent}55`,
+              borderColor: `${activePartner.accent}66`,
             }}
-            className="mt-4 p-4 sm:p-6 rounded-2xl bg-[#0B0C10] border text-white relative overflow-hidden shadow-[0_18px_45px_-20px_rgba(0,0,0,0.3)]"
+            className="mt-5 p-5 sm:p-7 rounded-2xl bg-white border text-[#0A0B0A] relative overflow-hidden shadow-[0_18px_45px_-22px_rgba(0,0,0,0.12)]"
           >
             <div
               style={{ backgroundColor: activePartner.accent }}
-              className="absolute top-0 left-0 right-0 h-[2px] opacity-85"
+              className="absolute top-0 left-0 right-0 h-[3px]"
             />
 
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="flex items-start sm:items-center gap-4 sm:gap-5">
                 <div
-                  style={{ borderColor: `${activePartner.accent}55` }}
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/[0.05] border flex items-center justify-center shrink-0 text-white"
+                  style={{
+                    borderColor: `${activePartner.accent}55`,
+                    backgroundColor: activePartner.softBg,
+                    color: activePartner.accent,
+                  }}
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border flex items-center justify-center shrink-0"
                 >
                   {React.createElement(activePartner.Logo, { className: 'w-7 h-7 sm:w-8 sm:h-8' })}
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 className="text-lg sm:text-xl font-medium text-white tracking-tight">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <h3 className="text-lg sm:text-xl font-medium text-[#0A0B0A] tracking-tight">
                       {activePartner.name}
                     </h3>
                     <span
                       style={{
-                        backgroundColor: `${activePartner.accent}18`,
+                        backgroundColor: activePartner.softBg,
                         borderColor: `${activePartner.accent}55`,
                         color: activePartner.accent,
                       }}
-                      className="px-2.5 py-0.5 rounded border text-[11px] font-mono font-medium"
+                      className="px-2.5 py-0.5 rounded border text-[11px] font-mono font-semibold"
                     >
                       {activePartner.tag}
                     </span>
-                    <span className="text-xs font-mono text-neutral-400">
+                    <span className="text-xs font-mono text-neutral-500">
                       — {activePartner.vendor}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-2xl">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-2xl">
                     {activePartner.description}
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 lg:flex gap-2.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/10">
-                <div className="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
-                  <Activity className="w-3.5 h-3.5 text-[#22E55A] shrink-0" />
+              <div className="grid grid-cols-2 lg:flex gap-3 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-black/10">
+                <div className="px-4 py-3 rounded-xl bg-[#F6F7F6] border border-black/10 flex items-center gap-2.5">
+                  <Activity className="w-4 h-4 text-[#18A844] shrink-0" />
                   <div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-400 block">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-500 block">
                       Benchmark
                     </span>
-                    <span className="font-mono text-[#22E55A] font-semibold text-xs whitespace-nowrap">
+                    <span className="font-mono text-[#0A0B0A] font-semibold text-xs whitespace-nowrap">
                       {activePartner.stats}
                     </span>
                   </div>
                 </div>
 
-                <div className="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
-                  <Zap className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <div className="px-4 py-3 rounded-xl bg-[#F6F7F6] border border-black/10 flex items-center gap-2.5">
+                  <Zap className="w-4 h-4 text-[#0284c7] shrink-0" />
                   <div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-400 block">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-500 block">
                       Telemetry
                     </span>
-                    <span className="font-mono text-sky-300 font-semibold text-xs whitespace-nowrap">
+                    <span className="font-mono text-[#0A0B0A] font-semibold text-xs whitespace-nowrap">
                       {activePartner.latency}
                     </span>
                   </div>
@@ -832,9 +851,9 @@ const TechStackShowcase = () => {
         </div>
       )}
 
-      {/* VIEW MODE 2: DARK ARCHITECTURE MATRIX GRID */}
+      {/* VIEW MODE 2: WHITE ARCHITECTURE MATRIX GRID */}
       {viewMode === 'matrix' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
           {filteredPartners.map((partner) => {
             const isSelected = activePartner.id === partner.id;
             const LogoComponent = partner.Logo;
@@ -845,17 +864,18 @@ const TechStackShowcase = () => {
                 onClick={() => handleSelectPartner(partner)}
                 style={{
                   borderColor: isSelected ? partner.accent : undefined,
+                  backgroundColor: isSelected ? partner.softBg : undefined,
                 }}
-                className={`text-left group relative p-5 rounded-2xl cursor-pointer transition-colors border flex flex-col justify-between bg-[#090A0D] text-white ${
+                className={`text-left group relative p-6 rounded-2xl cursor-pointer transition-colors border flex flex-col justify-between bg-white text-[#0A0B0A] ${
                   isSelected
-                    ? 'shadow-xl'
-                    : 'border-black/20 hover:border-[#22E55A]/60'
+                    ? 'border-2 shadow-sm'
+                    : 'border-black/12 hover:border-black/40'
                 }`}
               >
                 <div
                   style={{ backgroundColor: isSelected ? partner.accent : undefined }}
-                  className={`absolute top-0 left-0 right-0 h-[2px] ${
-                    isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-60 group-hover:bg-white/40'
+                  className={`absolute top-0 left-0 right-0 h-[3px] ${
+                    isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-hover:bg-[#0A0B0A]'
                   }`}
                 />
 
@@ -866,23 +886,23 @@ const TechStackShowcase = () => {
                         borderColor: isSelected ? `${partner.accent}55` : undefined,
                         color: isSelected ? partner.accent : undefined,
                       }}
-                      className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04]"
+                      className="p-2.5 rounded-xl border border-black/10 bg-[#F6F7F6] text-[#0A0B0A]"
                     >
                       <LogoComponent className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded bg-white/[0.04] border border-white/10 text-neutral-300">
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-[#F6F7F6] border border-black/10 text-neutral-600">
                       {partner.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-medium text-white">{partner.name}</h3>
-                  <p className="text-xs font-mono text-[#22E55A] mt-0.5 mb-2.5">{partner.category}</p>
-                  <p className="text-xs text-neutral-400 leading-relaxed">{partner.description}</p>
+                  <h3 className="text-base font-medium text-[#0A0B0A]">{partner.name}</h3>
+                  <p className="text-xs font-mono text-[#18A844] mt-0.5 mb-2.5">{partner.category}</p>
+                  <p className="text-xs text-neutral-600 leading-relaxed">{partner.description}</p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#22E55A] font-medium">{partner.stats}</span>
-                  <span className="text-neutral-400">{partner.latency}</span>
+                <div className="mt-5 pt-3 border-t border-black/10 flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-[#0A0B0A] font-medium">{partner.stats}</span>
+                  <span className="text-neutral-500">{partner.latency}</span>
                 </div>
               </button>
             );

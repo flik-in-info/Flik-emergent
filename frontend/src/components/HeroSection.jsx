@@ -12,10 +12,10 @@ const HeroSection = () => {
     heroData.scenes.find((s) => s.id === selectedSceneId) || heroData.scenes[0];
 
   return (
-    <section id="hero" className="bg-white pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 border-b border-black/10">
+    <section id="hero" className="bg-white pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 border-b border-black/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Architectural Opening */}
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 sm:mb-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-end mb-10 sm:mb-12">
           <div className="lg:col-span-7">
             <h1 className="text-[2.25rem] sm:text-5xl lg:text-[4rem] font-medium text-[#0A0B0A] tracking-[-0.038em] leading-[1.02]">
               {heroData.headline.map((line) => (
