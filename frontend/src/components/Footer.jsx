@@ -166,7 +166,7 @@ const Footer = () => {
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-6">
           <div className="lg:col-span-2">
             <Link to="/" className="inline-flex items-center mb-4 py-1">
-              <FlikLogo variant="light" className="h-7 w-auto" />
+              <FlikLogo variant="light" className="h-9 w-auto shrink-0" />
             </Link>
             <p className="text-neutral-600 text-sm leading-relaxed max-w-sm">{footerData.tagline}</p>
 

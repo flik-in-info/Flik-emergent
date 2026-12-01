@@ -39,7 +39,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 sm:h-20 gap-6">
           {/* Bare Flik Wordmark — No Background Container */}
           <Link to="/" className="flex items-center shrink-0 py-1">
-            <FlikLogo variant="light" className="h-7 sm:h-7 w-auto" />
+            <FlikLogo variant="light" className="h-9 sm:h-10 w-auto shrink-0" />
           </Link>
 
           {/* Spacious Editorial Navigation */}

@@ -1,56 +1,55 @@
 import React from 'react';
 
 /**
- * Vector wordmark matching the official "flik" geometric emblem.
- * - variant="light": transparent background on white headers/footers (green letters + dark crisp signal wave)
- * - variant="dark": dark spatial core hub (Flik green letters + luminous white signal waves)
+ * Vector wordmark extracted directly from official flik brand asset proportions (216x153 base).
+ * Renders without any background container so "flik" breathes cleanly on pure white or spatial hubs.
  */
-const FlikLogo = ({ variant = 'light', className = 'h-7 w-auto' }) => {
+const FlikLogo = ({ variant = 'light', className = 'h-9 w-auto shrink-0' }) => {
   const letterColor = variant === 'light' ? '#16C64B' : '#22E55A';
   const signalColor = variant === 'light' ? '#0A0B0A' : '#FFFFFF';
   const dotColor = variant === 'light' ? '#16C64B' : '#FFFFFF';
 
   return (
     <svg
-      viewBox="0 0 98 56"
+      viewBox="6 8 206 139"
+      preserveAspectRatio="xMidYMid meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
       aria-label="Flik Explorer"
     >
-      {/* Broadcast signal waves above 'i' */}
+      {/* Concentric broadcast waves above circular 'i' dot */}
       <path
-        d="M41.5 11.5 C46.8 6.8 54.2 6.8 59.5 11.5"
+        d="M84.5 26 C91 18 99 14 108.5 14 C118 14 126 18 132.5 26"
         stroke={signalColor}
-        strokeWidth="2.6"
+        strokeWidth="6.2"
         strokeLinecap="round"
       />
       <path
-        d="M36.5 7 C44.5 0.5 56.5 0.5 64.5 7"
+        d="M93 34.5 C97.5 29 102.5 26.5 108.5 26.5 C114.5 26.5 119.5 29 124 34.5"
         stroke={signalColor}
-        strokeWidth="2.5"
+        strokeWidth="6"
         strokeLinecap="round"
-        opacity="0.88"
       />
 
       {/* 'f' */}
       <path
-        d="M11 52 V32.5 H4 V25.5 H11 V22 C11 14.8 15.6 11.2 22.8 11.2 H26.8 V18 H23.2 C20.6 18 19.8 19.3 19.8 22 V25.5 H25.6 V32.5 H19.8 V52 H11 Z"
+        d="M22 143 V96 H9 V76 H22 V59 C22 45 29 38 43 38 H59 V59 H46 C43.5 59 43 60.2 43 63 V76 H59 V96 H43 V143 H22 Z"
         fill={letterColor}
       />
 
       {/* 'l' */}
-      <rect x="31" y="11.2" width="8.8" height="40.8" fill={letterColor} />
+      <rect x="68" y="38" width="21" height="105" fill={letterColor} />
 
-      {/* 'i' stem & dot */}
-      <rect x="46" y="25.5" width="9" height="26.5" fill={letterColor} />
-      <rect x="46" y="14.5" width="9" height="7" rx="1.2" fill={dotColor} />
+      {/* 'i' circular dot + stem */}
+      <circle cx="108.5" cy="46.5" r="8.5" fill={dotColor} />
+      <rect x="98" y="65" width="21" height="78" fill={letterColor} />
 
-      {/* 'k' */}
-      <rect x="61.5" y="11.2" width="8.8" height="40.8" fill={letterColor} />
+      {/* 'k' stem + full-width diagonal chevron wing */}
+      <rect x="128" y="38" width="21" height="105" fill={letterColor} />
       <path
-        d="M70.3 37.8 L82.6 25.5 H93.4 L79.4 38.6 L94.2 52 H82.8 L70.3 39.2 Z"
+        d="M149 91 L175 65 H205 L173 97 L208 143 H178 L149 105 Z"
         fill={letterColor}
       />
     </svg>

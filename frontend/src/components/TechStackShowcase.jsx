@@ -633,7 +633,7 @@ const TechStackShowcase = () => {
                 className="absolute top-1/2 left-1/2 z-20 flex flex-col items-center pointer-events-none"
               >
                 <div className="px-6 py-4 rounded-2xl bg-white border-2 border-[#22E55A] shadow-[0_14px_45px_-14px_rgba(34,229,90,0.32)] flex items-center justify-center">
-                  <FlikLogo variant="light" className="h-8 w-auto" />
+                  <FlikLogo variant="light" className="h-10 w-auto shrink-0" />
                 </div>
                 <span className="mt-2.5 text-[10px] font-mono text-[#148F37] font-semibold tracking-[0.16em] uppercase">
                   FLIK SPATIAL CORE
@@ -703,8 +703,8 @@ const TechStackShowcase = () => {
           {/* Mobile Light Spatial Partner Console */}
           <div className="md:hidden p-4 sm:p-5 bg-white">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
-              <div className="flex items-center gap-2.5">
-                <FlikLogo variant="light" className="h-5 w-auto" />
+              <div className="flex items-center gap-3">
+                <FlikLogo variant="light" className="h-7 w-auto shrink-0" />
                 <span className="text-[11px] font-mono text-[#18A844] font-medium">14 Protocols</span>
               </div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">
