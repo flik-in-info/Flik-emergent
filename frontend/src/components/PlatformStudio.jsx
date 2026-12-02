@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { images } from '../data/mock';
 import { Button } from './ui/button';
+import { Layers, Sun } from 'lucide-react';
 import { useDemoDialog } from '../context/DemoDialogContext';
 import { telemetry } from '../utils/telemetry';
+import FloorStackCanvas from './three/FloorStackCanvas';
+import MaterialLabCanvas from './three/MaterialLabCanvas';
+import DepthParallaxCanvas from './three/DepthParallaxCanvas';
 
 const CAPABILITIES = [
   {
@@ -10,18 +13,16 @@ const CAPABILITIES = [
     tab: 'Floor & Elevation Views',
     title: 'Walk every floor before structure completes',
     description:
-      'Replace one ground-floor sample flat with interactive exploration across all configurations, elevations, and balcony sightlines.',
-    image: images.dusk,
-    imageAlt: 'High-floor Mumbai apartment interior overlooking illuminated coastline at dusk',
-    caption: 'Unified platform running on lounge screens, sales iPads, and remote buyer browsers',
+      'Replace one ground-floor sample flat with an exploded spatial stack across tower levels, apartment cutaways, and true-altitude balconies.',
+    caption: 'Drag to orbit the 4-tier 4BHK architectural stack or expand individual floors live',
     points: [
       {
         title: 'Every floor altitude live',
-        detail: 'Switch instantly between podium levels, mid-rise units, and penthouse floors.',
+        detail: 'Switch cleanly between Floor 08, Mid-Rise Floor 18, Floor 28, and Penthouse tiers.',
       },
       {
         title: 'Surrounding skyline geometry',
-        detail: 'Accurate surrounding blocks and ocean or city sightlines from each balcony.',
+        detail: 'Accurate surrounding blocks and ocean sightlines from each private deck.',
       },
       {
         title: 'Live inventory context',
@@ -34,42 +35,38 @@ const CAPABILITIES = [
     tab: 'Finishes & Daylight',
     title: 'Compare interior stones and sun angles on demand',
     description:
-      'Give buyers certainty by letting them swap marbles, timber tones, and daylight timing directly inside each room.',
-    image: images.daylight,
-    imageAlt: 'Natural daylight streaming across marble flooring inside modern apartment suite',
-    caption: 'Interactive interior material switching and solar timing inside the living space',
+      'Rotate our physically lit architectural material corner and test Statuario marble, Burma teak slats, and travertine under shifting directional sunlight.',
+    caption: 'Real Three.js PBR normal maps & directional solar cast shadows across interior finishes',
     points: [
       {
         title: 'Material finish library',
-        detail: 'Toggle verified marbles, hardwood floors, fixtures, and lighting presets smoothly.',
+        detail: 'Swap Italian Statuario marble, smoked fluted Burma teak, and honed silver travertine live.',
       },
       {
         title: 'Morning to dusk sunlight',
-        detail: 'Inspect exact east and west sun paths across rooms before committing capital.',
+        detail: 'Sweep directional sun elevation across stone veins and wood flutes in 3D space.',
       },
       {
         title: 'Consistent photoreal craft',
-        detail: 'Built directly from architectural drawings rather than stylized generic renders.',
+        detail: 'Derived normal and micro-surface response directly from specification plates.',
       },
     ],
   },
   {
     id: 'intelligence',
-    tab: 'Urban Context',
+    tab: 'Sky Deck & Urban Context',
     title: 'Show exact plot orientation and arterial access',
     description:
-      'Help outstation families and NRI decision-makers understand neighborhood roads, views, and directional facing immediately.',
-    image: images.tower,
-    imageAlt: 'Residential tower integrated cleanly within coastal Mumbai skyline context',
-    caption: 'Anchored geospatial surroundings eliminating guesswork on location and view corridors',
+      'Help outstation families and NRI decision-makers inspect amenity deck sightlines, Worli Sea Link bridges, and directional facing immediately.',
+    caption: 'Volumetric depth parallax across lifestyle podium decks and Arabian Sea skyline',
     points: [
       {
         title: 'East / West directional clarity',
-        detail: 'Verify sunrise orientation, cross-ventilation corridors, and facade spacing.',
+        detail: 'Verify sunset azimuth, cross-ventilation corridors, and bay elevation sightlines.',
       },
       {
         title: 'Faster stakeholder alignment',
-        detail: 'Reduce repeat exploratory site visits by turning site visits into final confirmations.',
+        detail: 'Turn exploratory construction visits into confident remote and gallery approvals.',
       },
       {
         title: 'Built for high-ticket launches',
@@ -80,12 +77,10 @@ const CAPABILITIES = [
   {
     id: 'teams',
     tab: 'Sales Gallery & NRI',
-    title: 'One link at your experience center and overseas',
+    title: 'One platform at your experience center and overseas',
     description:
-      'Advisors run guided tours inside flagship sales lounges while overseas buyers walk the exact same property remotely.',
-    image: images.showroom,
-    imageAlt: 'Flik sales lounge multi-screen presentation wall',
-    caption: 'Curved sales lounge display synchronization paired with zero-download NRI web links',
+      'Advisors run guided tours across curved MicroLED sales lounge walls while overseas buyers explore the exact same spatial unit remotely.',
+    caption: 'Multi-screen curved sales lounge deployment paired with zero-download NRI browser links',
     points: [
       {
         title: 'Zero downloads or VR headsets required',
@@ -103,9 +98,21 @@ const CAPABILITIES = [
   },
 ];
 
+const FLOOR_OPTIONS = ['Floor 08', 'Floor 18', 'Floor 28', 'Penthouse 42'];
+
+const MATERIAL_SWATCHES = [
+  { id: 'marble', label: 'Statuario Marble', dot: '#E5E7EB' },
+  { id: 'teak', label: 'Fluted Burma Teak', dot: '#8B4513' },
+  { id: 'travertine', label: 'Honed Travertine', dot: '#D1C7B7' },
+];
+
 const PlatformStudio = () => {
   const { open: openDemoDialog } = useDemoDialog();
   const [activeId, setActiveId] = useState('platform');
+  const [floorsExploded, setFloorsExploded] = useState(true);
+  const [selectedFloorIdx, setSelectedFloorIdx] = useState(2);
+  const [activeMaterial, setActiveMaterial] = useState('marble');
+  const [sunAngle, setSunAngle] = useState(0.32);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -176,20 +183,110 @@ const PlatformStudio = () => {
           })}
         </div>
 
-        {/* Clean Asymmetric Visual Left + Open Editorial Specification Right */}
+        {/* Split Asymmetric Interactive 3D Showcase */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center mt-10 sm:mt-14">
-          {/* Unboxed Full-Bleed Architectural Visual */}
+          {/* Interactive Three.js Visual Stage */}
           <div className="lg:col-span-7">
-            <div className="aspect-[16/10] sm:aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F7F8F7]">
-              <img
-                key={current.id}
-                src={current.image}
-                alt={current.imageAlt}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
+            <div className="relative aspect-[16/10] sm:aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F7F8F7] border border-black/10">
+              {current.id === 'platform' && (
+                <FloorStackCanvas
+                  exploded={floorsExploded}
+                  activeFloor={selectedFloorIdx}
+                />
+              )}
+              {current.id === 'visualization' && (
+                <MaterialLabCanvas
+                  materialId={activeMaterial}
+                  sunAngle={sunAngle}
+                />
+              )}
+              {current.id === 'intelligence' && (
+                <DepthParallaxCanvas
+                  src="/3d/sky-deck.jpg"
+                  depthSrc="/3d/sky-deck-depth.jpg"
+                  alt="Infinity sky deck overlooking Mumbai coastline"
+                  strength={0.026}
+                />
+              )}
+              {current.id === 'teams' && (
+                <DepthParallaxCanvas
+                  src="/3d/sales-gallery.jpg"
+                  depthSrc="/3d/sales-gallery-depth.jpg"
+                  alt="Flik flagship sales lounge curved MicroLED installation"
+                  strength={0.025}
+                />
+              )}
             </div>
+
+            {/* Interactive Controls Bar Specific to Active 3D Module */}
+            {current.id === 'platform' && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {FLOOR_OPTIONS.map((flLabel, i) => (
+                    <button
+                      key={flLabel}
+                      type="button"
+                      onClick={() => setSelectedFloorIdx(i)}
+                      className={`min-h-[38px] px-3 rounded-full text-xs font-mono border transition-colors cursor-pointer ${
+                        selectedFloorIdx === i
+                          ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
+                          : 'bg-white text-neutral-600 border-black/15 hover:border-black'
+                      }`}
+                    >
+                      {flLabel}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFloorsExploded((prev) => !prev)}
+                  className="min-h-[38px] px-4 rounded-full text-xs font-mono bg-[#22E55A] hover:bg-[#1FD452] text-[#0A0B0A] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>{floorsExploded ? 'Compact Stack' : 'Explode 4 Floors'}</span>
+                </button>
+              </div>
+            )}
+
+            {current.id === 'visualization' && (
+              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {MATERIAL_SWATCHES.map((sw) => (
+                    <button
+                      key={sw.id}
+                      type="button"
+                      onClick={() => setActiveMaterial(sw.id)}
+                      className={`min-h-[38px] px-3.5 rounded-full text-xs font-medium border inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                        activeMaterial === sw.id
+                          ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
+                          : 'bg-white text-neutral-700 border-black/15 hover:border-black'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/20"
+                        style={{ backgroundColor: sw.dot }}
+                      />
+                      <span>{sw.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2.5 min-w-[190px]">
+                  <Sun className="w-4 h-4 text-[#18A844] shrink-0" />
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={sunAngle}
+                    aria-label="Sweep sunlight angle"
+                    onChange={(e) => setSunAngle(parseFloat(e.target.value))}
+                    className="touch-slider w-full accent-[#22E55A] cursor-pointer"
+                  />
+                </div>
+              </div>
+            )}
+
             <p className="text-xs sm:text-sm text-neutral-500 mt-3.5">
               {current.caption}
             </p>

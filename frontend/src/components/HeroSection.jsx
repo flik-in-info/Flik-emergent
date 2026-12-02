@@ -3,13 +3,14 @@ import { Button } from './ui/button';
 import { heroData } from '../data/mock';
 import { useDemoDialog } from '../context/DemoDialogContext';
 import { telemetry } from '../utils/telemetry';
+import SpatialHeroCanvas from './three/SpatialHeroCanvas';
 
 const HeroSection = () => {
   const { open: openDemoDialog } = useDemoDialog();
-  const [selectedSceneId, setSelectedSceneId] = useState(heroData.scenes[1].id);
+  const [selectedSceneId, setSelectedSceneId] = useState(heroData.scenes[2].id);
 
   const activeScene =
-    heroData.scenes.find((s) => s.id === selectedSceneId) || heroData.scenes[0];
+    heroData.scenes.find((s) => s.id === selectedSceneId) || heroData.scenes[2];
 
   return (
     <section
@@ -56,36 +57,36 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Clean Unboxed Full-Bleed Architectural Gallery */}
+        {/* Interactive 3D Three.js Spatial Stage */}
         <div className="mt-10 sm:mt-14">
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:h-[580px] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-100">
-            <img
-              key={activeScene.src}
-              src={activeScene.src}
-              alt={`${activeScene.label} - ${activeScene.altitude}`}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+          <div className="relative h-[370px] sm:h-[540px] lg:h-[620px] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0E1117] border border-black/10">
+            <SpatialHeroCanvas sceneId={selectedSceneId} />
+
+            <div className="hidden sm:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
 
             {/* Subtle Elevation Metadata */}
-            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2 pointer-events-none">
-              <span className="px-3.5 py-1.5 rounded-full bg-white text-[#0A0B0A] text-[11px] font-mono font-medium">
+            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2 pointer-events-none z-20">
+              <span className="px-3.5 py-1.5 rounded-full bg-white/95 text-[#0A0B0A] text-[11px] font-mono font-medium shadow-sm">
                 {activeScene.altitude}
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-black/65 text-white text-[11px] font-mono backdrop-blur-sm">
+              <span className="px-3.5 py-1.5 rounded-full bg-black/70 text-white text-[11px] font-mono backdrop-blur-sm">
                 {activeScene.timing}
               </span>
             </div>
 
-            <div className="hidden sm:block absolute bottom-6 left-6 right-6 pointer-events-none">
-              <p className="text-white/95 text-sm sm:text-base max-w-2xl">{activeScene.caption}</p>
+            {/* Interactive Prompt Hint */}
+            <div className="hidden sm:flex absolute top-6 right-6 px-3 py-1.5 rounded-full bg-white/90 text-[#0A0B0A] text-[11px] font-mono backdrop-blur-sm pointer-events-none z-20">
+              3D Spatial Depth — Move cursor
+            </div>
+
+            <div className="hidden sm:block absolute bottom-6 left-6 right-6 pointer-events-none z-20">
+              <p className="text-white/95 text-sm sm:text-base max-w-2xl drop-shadow">
+                {activeScene.caption}
+              </p>
             </div>
           </div>
 
-          {/* Open Borderless 4-Angle Hairline Selector */}
+          {/* Open Borderless 4-Angle Hairline Elevation Switcher */}
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
             {heroData.scenes.map((scene, idx) => {
               const isSelected = scene.id === selectedSceneId;

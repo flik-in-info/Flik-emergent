@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
-import { Maximize2, Compass, Boxes, Loader2 } from 'lucide-react';
+import { Maximize2, Compass, Boxes, Sun, Moon, RotateCw } from 'lucide-react';
 import ExperienceModal from './ExperienceModal';
+import Panorama360Canvas from './three/Panorama360Canvas';
 import { telemetry } from '../utils/telemetry';
 
 const EXPERIENCES = [
   {
-    id: 'virtual-walkthrough',
-    title: 'Virtual Walkthrough',
-    subtitle: 'Interactive 3D Tour',
+    id: 'pano-360',
+    title: '360° Residence',
+    subtitle: 'Interactive 360° Sphere',
     description:
-      'Step inside a furnished residence directly in your browser. Inspect materials, lighting, and views with zero software downloads.',
+      'Drag to orbit 360° inside a double-height coastal apartment in Mumbai and scrub smoothly from 09:30 AM morning sunbeams to 18:45 PM blue-hour twilight.',
     icon: Compass,
-    src:
-      process.env.REACT_APP_VIRTUAL_WALKTHROUGH_URL ||
-      'https://www.coohom.com/pub/tool/panorama/aiwalking?obsPlanId=3FO3GVEJE5YC&locale=en_US&utm_source=smart720_share&utm_medium=linkcopy&utm_content=3FO3GVEJE5YC',
   },
   {
     id: 'modular-explorer',
@@ -29,9 +27,10 @@ const EXPERIENCES = [
 ];
 
 const ExperienceSection = () => {
-  const [selectedId, setSelectedId] = useState('virtual-walkthrough');
-  const [modalExp, setModalExp] = useState(null);
-  const [loadedMap, setLoadedMap] = useState({});
+  const [selectedId, setSelectedId] = useState('pano-360');
+  const [duskBlend, setDuskBlend] = useState(0.15);
+  const [autoOrbit, setAutoOrbit] = useState(true);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const activeExp = EXPERIENCES.find((e) => e.id === selectedId) || EXPERIENCES[0];
 
@@ -66,7 +65,7 @@ const ExperienceSection = () => {
                   type="button"
                   onClick={() => handleSelectMode(exp)}
                   data-testid={`experience-card-${exp.id}`}
-                  className={`flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-5 py-2 rounded-full text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#0A0B0A] text-white font-semibold'
                       : 'text-neutral-600 hover:text-black'
@@ -80,9 +79,9 @@ const ExperienceSection = () => {
           </div>
         </div>
 
-        {/* Clean Minimal Browser Stream Stage */}
+        {/* Clean Minimal WebGL Browser Viewport */}
         <div className="rounded-2xl sm:rounded-3xl bg-white border border-black/10 overflow-hidden shadow-[0_24px_70px_-36px_rgba(0,0,0,0.16)]">
-          <div className="px-5 sm:px-6 py-3.5 border-b border-black/10 bg-white flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3.5 border-b border-black/10 bg-white flex items-center justify-between gap-3">
             <div className="min-w-0 flex items-center gap-3">
               <div className="min-w-0 flex items-center gap-2 text-xs font-mono text-[#0A0B0A]">
                 <Compass className="w-3.5 h-3.5 text-[#18A844] shrink-0" />
@@ -92,53 +91,125 @@ const ExperienceSection = () => {
                 explorer.flik.in
               </span>
             </div>
-            <button
-              type="button"
-              data-testid={`experience-fullscreen-${activeExp.id}`}
-              onClick={() => {
-                telemetry.experienceInteract(activeExp.id, 'fullscreen');
-                setModalExp(activeExp);
-              }}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium transition-colors cursor-pointer shrink-0"
-              aria-label={`Open ${activeExp.title} fullscreen`}
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>Fullscreen</span>
-            </button>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {selectedId === 'pano-360' && (
+                <button
+                  type="button"
+                  onClick={() => setAutoOrbit((prev) => !prev)}
+                  className={`hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    autoOrbit
+                      ? 'bg-[#F2FCF5] border-[#22E55A] text-[#148F37]'
+                      : 'bg-white border-black/15 text-neutral-600 hover:text-black'
+                  }`}
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>{autoOrbit ? 'Auto Orbit' : 'Manual Orbit'}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                data-testid={`experience-fullscreen-${activeExp.id}`}
+                onClick={() => {
+                  telemetry.experienceInteract(activeExp.id, 'fullscreen');
+                  setModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full bg-[#0A0B0A] hover:bg-[#22E55A] text-white hover:text-[#0A0B0A] text-xs font-medium transition-colors cursor-pointer shrink-0"
+                aria-label={`Open ${activeExp.title} fullscreen`}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Fullscreen</span>
+              </button>
+            </div>
           </div>
 
-          <div className="relative w-full h-[360px] sm:h-[520px] lg:h-[600px] bg-neutral-900">
-            {!loadedMap[activeExp.id] && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-neutral-200 text-xs pointer-events-none z-10">
-                <Loader2 className="w-5 h-5 animate-spin text-[#22E55A]" />
-                <span className="font-mono">Loading {activeExp.title}</span>
-              </div>
+          {/* Interactive 3D Viewport */}
+          <div className="relative w-full h-[360px] sm:h-[520px] lg:h-[600px] bg-neutral-100">
+            {selectedId === 'pano-360' ? (
+              <>
+                <Panorama360Canvas duskBlend={duskBlend} autoOrbit={autoOrbit} />
+                <div className="hidden sm:flex absolute bottom-4 right-5 px-3 py-1.5 rounded-full bg-white/90 text-[#0A0B0A] text-[11px] font-mono pointer-events-none z-20">
+                  Drag to look 360° — Scroll to zoom
+                </div>
+              </>
+            ) : (
+              <iframe
+                key="modular-iframe"
+                data-testid="experience-iframe-modular-explorer"
+                src={EXPERIENCES[1].src}
+                title={EXPERIENCES[1].title}
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full border-0 relative z-10"
+                allowFullScreen
+                allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+              />
             )}
-
-            <iframe
-              key={activeExp.id}
-              data-testid={`experience-iframe-${activeExp.id}`}
-              src={activeExp.src}
-              title={activeExp.title}
-              sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full border-0 relative z-10"
-              allowFullScreen
-              allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
-              onLoad={() => setLoadedMap((prev) => ({ ...prev, [activeExp.id]: true }))}
-            />
           </div>
+
+          {/* Flush Morning-to-Dusk Real-Time Shader Scrubber Bar */}
+          {selectedId === 'pano-360' && (
+            <div className="px-4 sm:px-6 py-4 border-t border-black/10 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setDuskBlend(0)}
+                  className={`min-h-[38px] px-3.5 rounded-full text-xs font-mono flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                    duskBlend < 0.3
+                      ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
+                      : 'bg-white text-neutral-600 border-black/15 hover:border-black'
+                  }`}
+                >
+                  <Sun className="w-3.5 h-3.5 text-[#22E55A]" />
+                  <span>09:30 Morning</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDuskBlend(1)}
+                  className={`min-h-[38px] px-3.5 rounded-full text-xs font-mono flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                    duskBlend > 0.7
+                      ? 'bg-[#0A0B0A] text-white border-[#0A0B0A]'
+                      : 'bg-white text-neutral-600 border-black/15 hover:border-black'
+                  }`}
+                >
+                  <Moon className="w-3.5 h-3.5 text-[#22E55A]" />
+                  <span>18:45 Blue Hour</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3 flex-1 max-w-md">
+                <span className="text-[11px] font-mono text-neutral-500 whitespace-nowrap">
+                  Solar Time
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={duskBlend}
+                  aria-label="Blend daylight to twilight lighting"
+                  onChange={(e) => setDuskBlend(parseFloat(e.target.value))}
+                  className="touch-slider w-full accent-[#22E55A] cursor-pointer"
+                />
+                <span className="text-xs font-mono text-[#0A0B0A] font-medium w-16 text-right">
+                  {Math.round(9.5 + duskBlend * 9.25)}:00
+                </span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
       <ExperienceModal
-        open={!!modalExp}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) setModalExp(null);
-        }}
-        title={modalExp?.title}
-        subtitle={modalExp?.subtitle}
-        src={modalExp?.src}
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        title={activeExp.title}
+        subtitle={activeExp.subtitle}
+        mode={selectedId}
+        src={activeExp.src}
+        duskBlend={duskBlend}
+        onDuskChange={setDuskBlend}
       />
     </section>
   );
